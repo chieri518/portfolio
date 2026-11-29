@@ -8,7 +8,7 @@ const allWorks = [
   {
     name: "BMO Robot",
     description:
-      "Fully local, multimodal agentic robot (with Raspberry Pi) that mimics BMO from Adventure Time.",
+      "Fully local, multimodal agentic robot (with Raspberry\u00A0Pi) that mimics BMO from Adventure Time.",
 
     image: bmoCover,
     link: "/bmo",

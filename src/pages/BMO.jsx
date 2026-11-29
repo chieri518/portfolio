@@ -1,18 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
-import { Link } from "react-router-dom";
-import { dailyPrintCover } from "../constants/dailyprint";
 import {
   ProjectHero,
+  WhyStatement,
   FlowBox,
   VArrow,
   HArrow,
-  StackTable,
   NextIdeas,
 } from "../components/CaseStudy";
 import {
   bmoHero,
+  bmoWhy,
   bmoFlow,
   bmoPhases,
   bmoStack,
@@ -38,7 +37,7 @@ function PhaseVideos({ days }) {
       <h4 className="text-sm font-semibold uppercase tracking-wide text-bmo-deep mb-3">
         Watch the build
       </h4>
-      <ul className="grid sm:grid-cols-2 gap-3">
+      <ul className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
         {reels.map((reel) => (
           <li key={reel.day}>
             <a
@@ -73,60 +72,6 @@ function PhaseVideos({ days }) {
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-// End of the page: the code, and the next hardware build to look at.
-function KeepExploring() {
-  return (
-    <div className="pt-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-      <a
-        href={bmoRepoUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group flex flex-col justify-center rounded-2xl border border-gray-100 bg-white shadow-md p-6 hover:border-bmo transition-colors"
-      >
-        <span className="text-xs font-semibold uppercase tracking-wide text-bmo-deep">
-          The code
-        </span>
-        <span className="mt-1 text-xl font-bold text-gray-900">
-          BMO on GitHub
-          <span className="inline-block ml-1 transition-transform group-hover:translate-x-1">
-            →
-          </span>
-        </span>
-        <span className="mt-1 text-[14px] text-secondary">
-          Source for the voice loop, faces and games.
-        </span>
-      </a>
-      <Link
-        to="/dailyprint"
-        className="group flex items-center gap-4 rounded-2xl border border-gray-100 bg-white shadow-md p-4 hover:border-bmo transition-colors"
-      >
-        <img
-          src={dailyPrintCover}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="w-24 h-24 rounded-xl object-cover shrink-0"
-        />
-        <span className="min-w-0">
-          <span className="block text-xs font-semibold uppercase tracking-wide text-bmo-deep">
-            Next project
-          </span>
-          <span className="block mt-1 text-xl font-bold text-gray-900">
-            Daily Print
-            <span className="inline-block ml-1 transition-transform group-hover:translate-x-1">
-              →
-            </span>
-          </span>
-          <span className="block mt-1 text-[14px] text-secondary">
-            A newspaper that a Raspberry Pi printer box prints at home every
-            morning.
-          </span>
-        </span>
-      </Link>
     </div>
   );
 }
@@ -181,7 +126,7 @@ function PhaseNav() {
           ref={stripRef}
           className="flex gap-2 overflow-x-auto scrollbar-hide py-3 lg:justify-center"
         >
-          {bmoPhases.map((phase, i) => {
+          {bmoPhases.map((phase) => {
             const current = phase.id === active;
             return (
               <li key={phase.id} className="shrink-0">
@@ -196,9 +141,6 @@ function PhaseNav() {
                       : "text-secondary hover:bg-gray-100"
                   }`}
                 >
-                  <span className="tabular-nums opacity-60 mr-1.5">
-                    {i + 1}
-                  </span>
                   {phase.title}
                 </a>
               </li>
@@ -265,8 +207,8 @@ function PhaseSection({ phase, index }) {
     )
   );
 
-  const text = (
-    <div className="flex-1 space-y-6">
+  const story = (
+    <>
       <div>
         <h4 className="text-sm font-semibold uppercase tracking-wide text-bmo-deep mb-1">
           The challenge
@@ -279,6 +221,11 @@ function PhaseSection({ phase, index }) {
         </h4>
         <p className={styles.bodyText}>{phase.decision}</p>
       </div>
+    </>
+  );
+
+  const evidence = (
+    <>
       <div>
         <h4 className="text-sm font-semibold uppercase tracking-wide text-bmo-deep mb-1">
           The result
@@ -292,16 +239,18 @@ function PhaseSection({ phase, index }) {
 
       {phase.decisions?.length > 0 && (
         <details className="group/decisions">
-          <summary className="cursor-pointer list-none flex items-baseline gap-2 flex-wrap [&::-webkit-details-marker]:hidden">
-            <h4 className="text-sm font-semibold uppercase tracking-wide text-bmo-deep">
-              Key decisions
-            </h4>
-            <span className="text-[13px] text-secondary">
-              {phase.decisions.map((d) => d.topic).join(" · ")}
+          <summary className="cursor-pointer list-none flex items-start gap-3 [&::-webkit-details-marker]:hidden">
+            <span className="flex-1 min-w-0">
+              <h4 className="text-sm font-semibold uppercase tracking-wide text-bmo-deep">
+                Key decisions
+              </h4>
+              <span className="block mt-1 text-[13px] text-secondary">
+                {phase.decisions.map((d) => d.topic).join(" · ")}
+              </span>
             </span>
             <span
               aria-hidden="true"
-              className="ml-auto text-bmo-deep text-lg leading-none transition-transform group-open/decisions:rotate-45"
+              className="text-bmo-deep text-lg leading-none transition-transform group-open/decisions:rotate-45"
             >
               +
             </span>
@@ -330,34 +279,50 @@ function PhaseSection({ phase, index }) {
       )}
 
       {phase.videos?.length > 0 && <PhaseVideos days={phase.videos} />}
+    </>
+  );
+
+  // With a photo: the story and its evidence share one column, the photo
+  // takes the other. Without one: the story on the left, the result,
+  // decisions and videos on the right, so no line runs the full card.
+  const text = (
+    <div className="flex-1 min-w-0 space-y-6">
+      {story}
+      {evidence}
     </div>
   );
 
   return (
-    <section id={phase.id} className={`${styles.sectionY} scroll-mt-[135px]`}>
-      <div className={`${styles.container} space-y-8`}>
-        <div className="text-center max-w-3xl mx-auto">
-          <p className={styles.sectionSubText}>{phase.eyebrow}</p>
-          <h3 className={`${styles.subHeadText} mt-2`}>{phase.title}</h3>
-          <p className={`${styles.bodyText} mt-2`}>{phase.subtitle}</p>
-        </div>
-
-        <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8">
-          <div className="flex flex-col lg:flex-row gap-8 items-start">
-            {!hasMedia ? (
-              text
-            ) : mediaLeft ? (
-              <>
-                {media}
-                {text}
-              </>
-            ) : (
-              <>
-                {text}
-                {media}
-              </>
-            )}
+    <section id={phase.id} className="py-4 sm:py-6 scroll-mt-[135px]">
+      <div className={styles.container}>
+        <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-10">
+          <div className="mb-8 pb-6 border-b border-gray-100">
+            <h3 className={styles.subHeadText}>{phase.title}</h3>
+            <p className={`${styles.bodyText} mt-1`}>{phase.subtitle}</p>
           </div>
+
+          {hasMedia ? (
+            <div className="flex flex-col lg:flex-row gap-10 items-start">
+              {mediaLeft ? (
+                <>
+                  {media}
+                  {text}
+                </>
+              ) : (
+                <>
+                  {text}
+                  {media}
+                </>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+              <div className="space-y-6">{story}</div>
+              <div className="space-y-6 lg:border-l lg:border-gray-100 lg:pl-10">
+                {evidence}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -662,9 +627,11 @@ function VoiceFlow() {
 function BMO() {
   return (
     <>
-      <ProjectHero link="/bmo" eyebrow={bmoHero.eyebrow}>
-        <p className={styles.bodyText}>{bmoHero.about}</p>
-        <p className={styles.bodyText}>{bmoHero.blurb}</p>
+      <ProjectHero
+        link="/bmo"
+        eyebrow={bmoHero.eyebrow}
+        below={<WhyStatement text={bmoWhy} />}
+      >
         {bmoRepoUrl && (
           <a
             href={bmoRepoUrl}
@@ -677,24 +644,6 @@ function BMO() {
         )}
       </ProjectHero>
 
-      <section className={`bg-gray-50 ${styles.sectionY}`}>
-        <div className={`${styles.container} space-y-8`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>How it works</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              One local loop runs the whole interaction — from hearing the wake
-              word to speaking back and reacting on screen.
-            </p>
-          </div>
-          <VoiceFlow />
-          <p className="text-sm md:text-[15px] text-secondary text-center max-w-2xl mx-auto leading-[24px]">
-            <span className="font-semibold text-bmo-deep">One trigger:</span>{" "}
-            after speech-to-text, a simple keyword check picks the path. The
-            camera only turns on when you ask BMO to look.
-          </p>
-        </div>
-      </section>
-
       <section className={styles.sectionY}>
         <div className={`${styles.container} space-y-8`}>
           <div className="text-center max-w-2xl mx-auto">
@@ -705,6 +654,23 @@ function BMO() {
             </p>
           </div>
           <ReelsCarousel />
+        </div>
+      </section>
+
+      <section className={`bg-gray-50 ${styles.sectionY}`}>
+        <div className={`${styles.container} space-y-8`}>
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className={styles.subHeadText}>How it works</h2>
+            <p className={`${styles.bodyText} mt-2`}>
+              One local loop runs the whole interaction.
+            </p>
+          </div>
+          <VoiceFlow />
+          <p className="text-sm md:text-[15px] text-secondary text-center max-w-2xl mx-auto leading-[24px]">
+            <span className="font-semibold text-bmo-deep">One trigger:</span>{" "}
+            after speech-to-text, a simple keyword check picks the path. The
+            camera only turns on when you ask BMO to look.
+          </p>
         </div>
       </section>
 
@@ -727,14 +693,14 @@ function BMO() {
         ))}
       </div>
 
-      <StackTable
-        rows={bmoStack}
-        headings={["Stage", "Engine", "Notes"]}
-        toggleClassName="text-bmo"
-      />
-
-      <NextIdeas ideas={bmoFutureIdeas}>
-        <KeepExploring />
+      <NextIdeas
+        ideas={bmoFutureIdeas}
+        stack={{
+          rows: bmoStack,
+          headings: ["Stage", "Engine", "Notes"],
+          toggleClassName: "text-bmo",
+        }}
+      >
         <p className="text-xs md:text-sm text-secondary text-center max-w-2xl mx-auto pt-4">
           BMO is a character from <em>Adventure Time</em> (Cartoon Network).
           This is a non-commercial fan project for personal and educational use.

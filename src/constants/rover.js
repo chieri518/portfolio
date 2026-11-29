@@ -13,12 +13,11 @@ export { designDesk as roverDesignDesk, dashboard as roverDashboard };
 
 export const roverHero = {
   eyebrow: "NASA Space Apps 2026 · 3D Browser Game · Hackathon",
-  role: "Co-designer and developer · Team ChocoCherry, with my teammate Alvin",
-  blurb:
-    "You are the newest engineer at REL, the Rover Exploration Laboratory, a fictional agency. On each mission you pick every part of a rover within a budget, buy it a launch ticket, and drive it in real time once it lands, on terrain built from real NASA data. Every part trades capability against mass and cost, and the mission has to earn back what the rover and its launch cost before you can move on to the next world.",
-  challenge:
-    "Create an interactive game for designing, managing, and simulating a complete space mission, with engineering decisions, limited resources, and visible consequences.",
 };
+
+// Why we built it, shown in a box under the header (photo and buttons).
+export const roverWhy =
+  "NASA’s Space Apps challenge asked for an interactive game for designing, managing and simulating a complete space mission, with engineering decisions, limited resources and visible consequences. We wanted high school learners to feel those trade-offs by building a rover and driving it on real NASA terrain.";
 
 export const roverLinks = [
   {
@@ -43,21 +42,6 @@ export const roverDemo = {
   youtube: "https://www.youtube.com/watch?v=kdl5uFApLek",
   title: "Rover Engineer: Design a Rover for the Moon, Mars and Titan",
 };
-
-export const roverTldr = [
-  {
-    label: "What",
-    text: "A rover design and driving game for high school learners, built for NASA's Space Mission Design Game challenge.",
-  },
-  {
-    label: "How",
-    text: "TypeScript, Three.js and Rapier physics in the browser, with real NASA terrain, imagery and solar flare data turned into game files by a Python pipeline.",
-  },
-  {
-    label: "Status",
-    text: "Submitted to NASA Space Apps Challenge 2026. All three worlds are playable end to end in the browser.",
-  },
-];
 
 // ── One mission loop: design → ticket → land → drive → debrief → next world
 export const roverPipeline = [
@@ -234,21 +218,6 @@ export const roverStack = [
     stage: "Hosting",
     engine: "Vercel",
     notes: "rover-engineer.vercel.app",
-  },
-];
-
-export const roverLearnings = [
-  {
-    title: "Code wasn't the bottleneck",
-    body: "The slow parts were deciding what the game should be, judging whether it felt right, and playtesting. So we split ownership by decisions, the engineer's desk and the field, not by files.",
-  },
-  {
-    title: "Turn “feels wrong” into numbers",
-    body: "A bouncy rover or an unfair build is easy to notice and hard to fix by eye. Measuring air time, hop height and each build's final balance showed whether a fix actually worked.",
-  },
-  {
-    title: "Real data teaches the lesson",
-    body: "Because shadows come from the real terrain, players learn on their own why a south pole charging spot can go dark, and why real landing sites are chosen for sunlight.",
   },
 ];
 

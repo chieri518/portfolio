@@ -3,23 +3,20 @@ import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import {
   ProjectHero,
-  Tldr,
+  WhyStatement,
+  DecisionCards,
   FlowBox,
   VArrow,
   HArrow,
-  StackTable,
-  Learnings,
   NextIdeas,
 } from "../components/CaseStudy";
 import {
   dailyPrintHero,
-  dailyPrintTldr,
   dailyPrintSamples,
   dailyPrintDemo,
   dailyPrintFlow,
   dailyPrintDecisions,
   dailyPrintStack,
-  dailyPrintLearnings,
   dailyPrintFutureIdeas,
 } from "../constants/dailyprint";
 
@@ -255,26 +252,13 @@ function DailyPrint() {
         eyebrow={dailyPrintHero.eyebrow}
         below={
           <>
+            <WhyStatement text={dailyPrintHero.why} />
             <div className="mt-12">
               <DemoVideo />
             </div>
-            <Tldr items={dailyPrintTldr} />
           </>
         }
-      >
-        <p className="text-sm font-medium text-primary">
-          {dailyPrintHero.role}
-        </p>
-        <p className={styles.bodyText}>{dailyPrintHero.blurb}</p>
-        <div className="border-l-[3px] border-primary pl-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">
-            Why I built it
-          </p>
-          <p className="text-secondary text-[16px] leading-[26px] italic">
-            {dailyPrintHero.why}
-          </p>
-        </div>
-      </ProjectHero>
+      />
 
       <section className={`bg-gray-50 ${styles.sectionY}`}>
         <div className={`${styles.containerNarrow} space-y-8`}>
@@ -318,49 +302,18 @@ function DailyPrint() {
             </p>
           </div>
 
-          <div className="space-y-6">
-            {dailyPrintDecisions.map((d, i) => (
-              <div
-                key={d.title}
-                className="bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8"
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className={`${styles.cardTitle} mt-1 mb-5`}>{d.title}</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-1">
-                      The problem
-                    </h4>
-                    <p className="text-secondary text-[16px] leading-[28px]">
-                      {d.problem}
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold uppercase tracking-wide text-primary mb-1">
-                      What I did
-                    </h4>
-                    <p className="text-secondary text-[16px] leading-[28px]">
-                      {d.decision}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <DecisionCards items={dailyPrintDecisions} />
         </div>
       </section>
 
-      <StackTable
-        rows={dailyPrintStack}
-        headings={["Part", "Built with", "Notes"]}
-        toggleClassName="text-primary"
+      <NextIdeas
+        ideas={dailyPrintFutureIdeas}
+        stack={{
+          rows: dailyPrintStack,
+          headings: ["Part", "Built with", "Notes"],
+          toggleClassName: "text-primary",
+        }}
       />
-
-      <Learnings title="What this taught me" items={dailyPrintLearnings} />
-
-      <NextIdeas ideas={dailyPrintFutureIdeas} />
     </>
   );
 }

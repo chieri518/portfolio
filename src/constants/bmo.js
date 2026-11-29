@@ -18,12 +18,11 @@ export { default as bmoCover } from "../assets/bmo/cover.webp";
 
 export const bmoHero = {
   eyebrow: "Personal Build · Raspberry Pi · On-device AI",
-  // Who BMO is, for readers who haven't seen the show.
-  about:
-    "BMO (Beemo) is a sentient video game console and small robot from the cartoon Adventure Time. BMO lives with Finn and Jake, serving as their friend, gaming system, camera, music player, and much more.",
-  blurb:
-    'Say "Hey BMO" and it wakes up, replies in BMO’s cheerful personality with a custom voice, and reacts with animated faces on its screen. Ask "what do you see?" and it describes what’s in front of its camera; say "let’s play" and it opens a touch-screen game. Everything runs on a Raspberry Pi 5, entirely on-device.',
 };
+
+// Why I built it, shown in a box under the header (photo and GitHub button).
+export const bmoWhy =
+  "To find out whether a useful voice assistant could run entirely on\u2011device, and whether I could build one end to end, custom voice included, with no prior machine-learning experience.";
 
 // Headline numbers shown under the hero. Each comes from a phase below.
 // Not shown on the page right now. To bring the number cards back, render
@@ -88,7 +87,6 @@ export const bmoPhases = [
     id: "hardware",
     // Build videos (bmoReels days) that show this phase.
     videos: [1, 7, 11, 12],
-    eyebrow: "Phase 1",
     title: "Hardware",
     subtitle: "Making it a real, self-contained device",
     problem:
@@ -128,7 +126,6 @@ export const bmoPhases = [
     id: "voice",
     // Build videos (bmoReels days) that show this phase.
     videos: [2, 3, 4],
-    eyebrow: "Phase 2",
     title: "Voice",
     subtitle: "Hearing the wake word, understanding, and speaking back",
     problem:
@@ -170,7 +167,6 @@ export const bmoPhases = [
     id: "personality",
     // Build videos (bmoReels days) that show this phase.
     videos: [5],
-    eyebrow: "Phase 3",
     title: "Personality",
     subtitle: "Thinking and replying in character",
     problem:
@@ -198,7 +194,6 @@ export const bmoPhases = [
   },
   {
     id: "face",
-    eyebrow: "Phase 4",
     title: "Face",
     subtitle: "Showing emotion on screen",
     problem:
@@ -224,7 +219,6 @@ export const bmoPhases = [
     id: "sight",
     // Build videos (bmoReels days) that show this phase.
     videos: [6],
-    eyebrow: "Phase 5",
     title: "Sight",
     subtitle: "Letting BMO see and describe the world",
     problem:
@@ -254,7 +248,6 @@ export const bmoPhases = [
     id: "speed",
     // Build videos (bmoReels days) that show this phase.
     videos: [8],
-    eyebrow: "Phase 6",
     title: "Speed",
     subtitle: "Making it fast enough to feel like a real conversation",
     problem:
@@ -298,7 +291,6 @@ export const bmoPhases = [
     id: "play",
     // Build videos (bmoReels days) that show this phase.
     videos: [9, 10],
-    eyebrow: "Phase 7",
     title: "Play",
     subtitle: "Turning BMO into something you play with, not just talk to",
     problem:
@@ -461,7 +453,7 @@ export const bmoReels = [
 
 export const bmoFutureIdeas = [
   "Design custom BMO faces with more expressions",
-  "Add more touch-screen minigames, and pre-generate hard Jake-doku boards so they appear instantly",
+  "Add more minigames",
   "Save and print the photos BMO takes",
 ];
 

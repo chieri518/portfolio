@@ -3,17 +3,16 @@ import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import {
   ProjectHero,
-  Tldr,
+  WhyStatement,
+  DecisionCards,
   Pipeline,
-  StackTable,
-  Learnings,
   NextIdeas,
 } from "../components/CaseStudy";
 import {
   roverHero,
   roverLinks,
   roverDemo,
-  roverTldr,
+  roverWhy,
   roverPipeline,
   roverTradeoffs,
   roverDesignDesk,
@@ -24,7 +23,6 @@ import {
   roverTeammateWork,
   roverDecisions,
   roverStack,
-  roverLearnings,
   roverFutureIdeas,
 } from "../constants/rover";
 
@@ -161,23 +159,13 @@ function RoverEngineer() {
         eyebrow={roverHero.eyebrow}
         below={
           <>
+            <WhyStatement text={roverWhy} />
             <div className="mt-12">
               <DemoVideo />
             </div>
-            <Tldr items={roverTldr} />
           </>
         }
       >
-        <p className="text-sm font-medium text-primary">{roverHero.role}</p>
-        <p className={styles.bodyText}>{roverHero.blurb}</p>
-        <div className="border-l-[3px] border-primary pl-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1">
-            The challenge from NASA
-          </p>
-          <p className="text-secondary text-[16px] leading-[26px] italic">
-            “{roverHero.challenge}”
-          </p>
-        </div>
         <LinkButtons />
       </ProjectHero>
 
@@ -315,37 +303,7 @@ function RoverEngineer() {
             </p>
           </div>
 
-          <div className="space-y-6">
-            {roverDecisions.map((d, i) => (
-              <div
-                key={d.title}
-                className="bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8"
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className={`${styles.cardTitle} mt-1 mb-5`}>{d.title}</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-1">
-                      The problem
-                    </h4>
-                    <p className="text-secondary text-[16px] leading-[28px]">
-                      {d.problem}
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-semibold uppercase tracking-wide text-primary mb-1">
-                      What I did
-                    </h4>
-                    <p className="text-secondary text-[16px] leading-[28px]">
-                      {d.decision}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <DecisionCards items={roverDecisions} />
 
           <div className="max-w-4xl mx-auto pt-4">
             <Screenshot
@@ -357,15 +315,14 @@ function RoverEngineer() {
         </div>
       </section>
 
-      <StackTable
-        rows={roverStack}
-        headings={["Part", "Built with", "Notes"]}
-        toggleClassName="text-primary"
+      <NextIdeas
+        ideas={roverFutureIdeas}
+        stack={{
+          rows: roverStack,
+          headings: ["Part", "Built with", "Notes"],
+          toggleClassName: "text-primary",
+        }}
       />
-
-      <Learnings title="What this taught me" items={roverLearnings} />
-
-      <NextIdeas ideas={roverFutureIdeas} />
     </>
   );
 }

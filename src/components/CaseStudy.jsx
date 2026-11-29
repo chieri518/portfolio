@@ -25,7 +25,7 @@ export function ProjectHero({ link, eyebrow, children, below }) {
             <h1 className={`${styles.sectionHeadText} leading-tight`}>
               {project.name}
             </h1>
-            <p className="text-2xl md:text-3xl font-semibold text-gray-900 leading-snug">
+            <p className="text-xl md:text-2xl font-medium text-secondary leading-snug text-balance">
               {project.description}
             </p>
             {children}
@@ -41,6 +41,21 @@ export function ProjectHero({ link, eyebrow, children, below }) {
         {below}
       </div>
     </section>
+  );
+}
+
+// "Why I built it" as a short centered statement under the hero. Kept to a
+// reading width so it balances the two-column header above it.
+export function WhyStatement({ text }) {
+  return (
+    <div className="mt-14 max-w-3xl mx-auto text-center">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+        Why I built it
+      </p>
+      <p className="mt-3 text-lg md:text-xl text-gray-900 leading-relaxed">
+        {text}
+      </p>
+    </div>
   );
 }
 
@@ -163,59 +178,91 @@ export function HArrow({ dir = "right", className = "" }) {
   );
 }
 
-// A collapsible "Technical stack" table. Rows are { stage, engine, notes }.
-export function StackTable({ rows, headings, toggleClassName }) {
+// "Decisions that shaped it": one card per decision, numbered, with the
+// problem on the left and what I did on the right. Items are
+// { title, problem, decision }.
+export function DecisionCards({ items }) {
   return (
-    <section className={`${styles.sectionY} bg-gray-50`}>
-      <div className={styles.containerNarrow}>
-        <details className="group bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8">
-          <summary className="cursor-pointer list-none flex items-center justify-between">
-            <span className="text-xl md:text-2xl font-semibold text-gray-900">
-              Technical stack
-            </span>
-            <span
-              className={`${toggleClassName} text-2xl group-open:rotate-45 transition-transform`}
-            >
-              +
-            </span>
-          </summary>
-
-          <div className="mt-6 overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="border-b border-gray-200">
-                  {headings.map((heading, i) => (
-                    <th
-                      key={heading}
-                      className={`py-2 text-sm font-semibold text-gray-900 ${
-                        i < headings.length - 1 ? "pr-4" : ""
-                      }`}
-                    >
-                      {heading}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.stage} className="border-b border-gray-100">
-                    <td className="py-3 pr-4 text-secondary text-[15px] font-medium">
-                      {row.stage}
-                    </td>
-                    <td className="py-3 pr-4 text-secondary text-[15px]">
-                      {row.engine}
-                    </td>
-                    <td className="py-3 text-secondary text-[15px]">
-                      {row.notes}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+    <div className="space-y-6">
+      {items.map((d, i) => (
+        <div
+          key={d.title}
+          className="bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-10"
+        >
+          <div className="mb-6 pb-5 border-b border-gray-100">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+              {String(i + 1).padStart(2, "0")}
+            </p>
+            <h3 className={`${styles.cardTitle} mt-1`}>{d.title}</h3>
           </div>
-        </details>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
+            <div>
+              <h4 className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-1">
+                The problem
+              </h4>
+              <p className={styles.bodyText}>{d.problem}</p>
+            </div>
+            <div className="lg:border-l lg:border-gray-100 lg:pl-10">
+              <h4 className="text-sm font-semibold uppercase tracking-wide text-primary mb-1">
+                What I did
+              </h4>
+              <p className={styles.bodyText}>{d.decision}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// A collapsible "Technical stack" table. Rows are { stage, engine, notes }.
+// It sits collapsed at the end of the page, under "What's next".
+export function StackDetails({ rows, headings, toggleClassName }) {
+  return (
+    <details className="group bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8">
+      <summary className="cursor-pointer list-none flex items-center justify-between">
+        <span className="text-xl md:text-2xl font-semibold text-gray-900">
+          Technical stack
+        </span>
+        <span
+          className={`${toggleClassName} text-2xl group-open:rotate-45 transition-transform`}
+        >
+          +
+        </span>
+      </summary>
+
+      <div className="mt-6 overflow-x-auto">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="border-b border-gray-200">
+              {headings.map((heading, i) => (
+                <th
+                  key={heading}
+                  className={`py-2 text-sm font-semibold text-gray-900 ${
+                    i < headings.length - 1 ? "pr-4" : ""
+                  }`}
+                >
+                  {heading}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.stage} className="border-b border-gray-100">
+                <td className="py-3 pr-4 text-secondary text-[15px] font-medium">
+                  {row.stage}
+                </td>
+                <td className="py-3 pr-4 text-secondary text-[15px]">
+                  {row.engine}
+                </td>
+                <td className="py-3 text-secondary text-[15px]">{row.notes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
-    </section>
+    </details>
   );
 }
 
@@ -261,9 +308,10 @@ export function Learnings({ title, items, look = "build" }) {
   );
 }
 
-// "What's next": a heading and up to three short ideas. Extra content
-// (like a footnote) can be passed as children.
-export function NextIdeas({ ideas, children }) {
+// The closing section: "What's next" (up to three short ideas), then the
+// collapsed technical stack if `stack` is given ({ rows, headings,
+// toggleClassName }). Extra content (like a footnote) goes in children.
+export function NextIdeas({ ideas, stack, children }) {
   return (
     <section className={styles.sectionY}>
       <div className={`${styles.containerNarrow} space-y-8`}>
@@ -278,6 +326,7 @@ export function NextIdeas({ ideas, children }) {
             </li>
           ))}
         </ul>
+        {stack && <StackDetails {...stack} />}
         {children}
       </div>
     </section>

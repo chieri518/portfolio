@@ -10,25 +10,9 @@ export { default as dailyPrintCover } from "../assets/dailyprint/cover.jpg";
 
 export const dailyPrintHero = {
   eyebrow: "Personal Build · AI Agent · Web App",
-  blurb:
-    "Daily Print is a personal newspaper, not a news feed. You design your paper — its name, sections, page layouts, typeface, tone and location — and an AI editor fills it each morning: it researches the news on the web, decides what makes the front page, writes every story to fit its spot, and adds the weather, puzzles, a word of the day and a comic strip drawn for you. The finished edition is a print-ready PDF, and a small printer box at home prints it before you wake up.",
+  // Why I built it, shown in a box under the header (photo).
   why: "News apps never end. A newspaper does: it has a fixed number of pages, a layout, and an editor who decides what matters and what gets cut. I wanted that experience back, made just for one reader, and on real paper.",
 };
-
-export const dailyPrintTldr = [
-  {
-    label: "What",
-    text: "A web app where you design your own newspaper, and an AI editor writes, lays out and prints a fresh edition of it every day.",
-  },
-  {
-    label: "How",
-    text: "Claude researches and writes each section, code lays out the pages and prints a PDF, and a Raspberry Pi printer box prints it at home.",
-  },
-  {
-    label: "Status",
-    text: "Working end to end: editions are written, printed to PDF and scheduled for the printer box. Next, deploying it so the paper prints by itself every morning.",
-  },
-];
 
 // ── Sample editions: same day, same news, five different papers ─────
 export const dailyPrintSamples = [
@@ -210,21 +194,6 @@ export const dailyPrintStack = [
     stage: "Printer box",
     engine: "Raspberry Pi Zero W + CUPS",
     notes: "HP LaserJet P1102w over USB",
-  },
-];
-
-export const dailyPrintLearnings = [
-  {
-    title: "Give people structure, not a blank canvas",
-    body: "Total freedom made the Customize page harder to use, not easier. Ready-made layouts with clear rules let readers make a paper that looks good every time, and still feel like it's theirs.",
-  },
-  {
-    title: "Test on the real output",
-    body: "The first printed edition showed problems no screen preview did: stories cut off, gaps, a comic too small to read. Checking actual pages, then fixing the cause, shaped most of the layout system.",
-  },
-  {
-    title: "Design for cost and failure from the start",
-    body: "Every edition costs money in AI calls. Running research in parallel, saving each step, retrying only once and making Stop always work kept it fast, cheap and predictable.",
   },
 ];
 
