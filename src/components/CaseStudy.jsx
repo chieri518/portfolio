@@ -109,6 +109,60 @@ export function Pipeline({ steps, arrowClassName }) {
   );
 }
 
+// ── Diagram pieces (Daily Print and BMO "How it works") ─────────────────
+// A box is { label, via, sub }: a name, the tool behind it (italic), and
+// a short note.
+export function FlowBox({ label, via, sub }) {
+  return (
+    <div className="h-full flex flex-col justify-center text-center bg-white rounded-2xl shadow-md border border-gray-100 px-3 py-3">
+      <p className="font-bold text-gray-900 text-[15px] leading-snug">
+        {label}
+      </p>
+      {via && (
+        <p className="text-secondary text-[12px] xl:text-[13px] italic mt-0.5">
+          {via}
+        </p>
+      )}
+      <p className="text-gray-900 text-[12px] xl:text-[13px]">{sub}</p>
+    </div>
+  );
+}
+
+// Arrows for the diagrams. They take the surrounding text colour, so the
+// page sets its accent on a wrapper. "dir" is where the head points.
+export function VArrow({ dir = "down", className = "" }) {
+  const head = (
+    <svg width="10" height="8" viewBox="0 0 10 8" className="fill-current">
+      <path d={dir === "down" ? "M0 0h10L5 8z" : "M0 8h10L5 0z"} />
+    </svg>
+  );
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex flex-col items-center ${className}`}
+    >
+      {dir === "up" && head}
+      <span className="w-0.5 flex-1 bg-current" />
+      {dir === "down" && head}
+    </span>
+  );
+}
+
+export function HArrow({ dir = "right", className = "" }) {
+  const head = (
+    <svg width="8" height="10" viewBox="0 0 8 10" className="fill-current">
+      <path d={dir === "right" ? "M0 0l8 5-8 5z" : "M8 0L0 5l8 5z"} />
+    </svg>
+  );
+  return (
+    <span aria-hidden="true" className={`flex items-center w-8 ${className}`}>
+      {dir === "left" && head}
+      <span className="h-0.5 flex-1 bg-current" />
+      {dir === "right" && head}
+    </span>
+  );
+}
+
 // A collapsible "Technical stack" table. Rows are { stage, engine, notes }.
 export function StackTable({ rows, headings, toggleClassName }) {
   return (

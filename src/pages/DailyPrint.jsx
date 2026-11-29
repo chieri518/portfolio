@@ -4,7 +4,9 @@ import { SectionWrapper } from "../hoc";
 import {
   ProjectHero,
   Tldr,
-  Pipeline,
+  FlowBox,
+  VArrow,
+  HArrow,
   StackTable,
   Learnings,
   NextIdeas,
@@ -14,7 +16,7 @@ import {
   dailyPrintTldr,
   dailyPrintSamples,
   dailyPrintDemo,
-  dailyPrintPipeline,
+  dailyPrintFlow,
   dailyPrintDecisions,
   dailyPrintStack,
   dailyPrintLearnings,
@@ -122,6 +124,129 @@ function DemoVideo() {
   );
 }
 
+// ── "How it works" diagram (follows the Demo Day poster) ────────────────
+// Desktop: a 5-column grid. Inputs on top, the edition workflow in a dashed
+// box, and the after-print loop underneath, with arrows drawn between boxes.
+// Phones: the same flow as one column. Arrows take the accent colour
+// (text-primary) from the wrapper.
+
+const workflowLabel = (
+  <span className="bg-gray-50 px-3 text-[11px] font-bold uppercase tracking-[0.2em] text-secondary">
+    Edition workflow
+  </span>
+);
+
+function EditionFlow() {
+  const f = dailyPrintFlow;
+  return (
+    <>
+      {/* Desktop */}
+      <div className="hidden lg:grid grid-cols-5 gap-x-8 text-primary">
+        <FlowBox {...f.inputs[0]} />
+        <FlowBox {...f.inputs[1]} />
+        <p className="col-span-3 self-center pl-6 text-secondary text-[15px] italic leading-[24px]">
+          {f.note}
+        </p>
+
+        <VArrow className="col-start-1 h-14" />
+        <VArrow className="col-start-2 h-14" />
+
+        <div className="col-span-5 relative grid grid-cols-5 gap-x-8">
+          <div
+            aria-hidden="true"
+            className="absolute -inset-x-4 -inset-y-5 rounded-2xl border-2 border-dashed border-gray-300 pointer-events-none"
+          />
+          <div className="absolute -top-5 inset-x-0 -translate-y-1/2 flex justify-center">
+            {workflowLabel}
+          </div>
+          {f.steps.map((step, i) => (
+            <div key={step.label} className="relative">
+              <FlowBox {...step} />
+              {i < f.steps.length - 1 && (
+                <HArrow className="absolute left-full top-1/2 -translate-y-1/2" />
+              )}
+            </div>
+          ))}
+        </div>
+
+        <VArrow dir="up" className="col-start-2 h-14" />
+        <VArrow className="col-start-5 h-14" />
+
+        <div className="col-start-2 relative">
+          <FlowBox {...f.history} />
+        </div>
+        <div className="relative">
+          <FlowBox {...f.paperPage} />
+          <HArrow
+            dir="left"
+            className="absolute right-full top-1/2 -translate-y-1/2"
+          />
+        </div>
+        <FlowBox {...f.printerBox} />
+        <div className="relative">
+          <FlowBox {...f.archive} />
+          <HArrow
+            dir="left"
+            className="absolute right-full top-1/2 -translate-y-1/2"
+          />
+        </div>
+
+        {/* The archive also serves the Paper page: a line under the row. */}
+        <div className="col-start-3 col-span-3 relative h-6" aria-hidden="true">
+          <span className="absolute inset-x-[calc((100%-4rem)/6)] top-0 h-full border-b-2 border-x-2 border-current rounded-b-md" />
+          <svg
+            width="10"
+            height="8"
+            viewBox="0 0 10 8"
+            className="absolute top-0 -translate-y-full -translate-x-1/2 left-[calc((100%-4rem)/6)] fill-current"
+          >
+            <path d="M0 8h10L5 0z" />
+          </svg>
+        </div>
+      </div>
+
+      {/* Phones and tablets */}
+      <div className="lg:hidden max-w-sm mx-auto text-primary">
+        <div className="grid grid-cols-2 gap-3">
+          {f.inputs.map((box) => (
+            <FlowBox key={box.label} {...box} />
+          ))}
+        </div>
+        <VArrow className="h-8" />
+        <div className="rounded-2xl border-2 border-dashed border-gray-300 px-4 pt-3 pb-4">
+          {/* Inside the box here, so it doesn't cover the arrow above. */}
+          <div className="flex justify-center mb-3">{workflowLabel}</div>
+          {f.steps.map((step, i) => (
+            <div key={step.label}>
+              {i > 0 && <VArrow className="h-6" />}
+              <FlowBox {...step} />
+            </div>
+          ))}
+        </div>
+        <VArrow className="h-8" />
+        <FlowBox {...f.archive} />
+        <VArrow className="h-6" />
+        <div className="grid grid-cols-2 gap-3">
+          <FlowBox {...f.printerBox} />
+          <FlowBox {...f.paperPage} />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <span />
+          <VArrow className="h-6" />
+        </div>
+        <FlowBox {...f.history} />
+        <p className="mt-3 text-center text-[13px] text-secondary">
+          ↻ feeds back into tomorrow’s{" "}
+          <span className="font-semibold">Write</span> step
+        </p>
+        <p className="mt-6 text-center text-secondary text-[14px] italic leading-[22px]">
+          {f.note}
+        </p>
+      </div>
+    </>
+  );
+}
+
 function DailyPrint() {
   return (
     <>
@@ -170,11 +295,11 @@ function DailyPrint() {
           <div className="text-center max-w-2xl mx-auto">
             <h2 className={styles.subHeadText}>How it works</h2>
             <p className={`${styles.bodyText} mt-2`}>
-              Each edition takes about three minutes, from the reader's settings
-              to a PDF waiting for the printer.
+              From the reader&apos;s settings to a paper on the table, and back
+              into tomorrow&apos;s edition.
             </p>
           </div>
-          <Pipeline steps={dailyPrintPipeline} arrowClassName="text-primary" />
+          <EditionFlow />
           <p className="text-sm md:text-[15px] text-secondary text-center max-w-2xl mx-auto leading-[24px]">
             <span className="font-semibold text-primary">Every morning:</span>{" "}
             readers set a print time. Their next paper is scheduled, written 20

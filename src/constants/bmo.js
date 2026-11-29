@@ -20,7 +20,7 @@ export const bmoHero = {
   eyebrow: "Personal Build · Raspberry Pi · On-device AI",
   // Who BMO is, for readers who haven't seen the show.
   about:
-    "BMO (Beemo) is a lovable, sentient video game console and small robot from the cartoon Adventure Time. BMO lives with Finn and Jake, serving as their friend, gaming system, camera, music player, and much more.",
+    "BMO (Beemo) is a sentient video game console and small robot from the cartoon Adventure Time. BMO lives with Finn and Jake, serving as their friend, gaming system, camera, music player, and much more.",
   blurb:
     'Say "Hey BMO" and it wakes up, replies in BMO’s cheerful personality with a custom voice, and reacts with animated faces on its screen. Ask "what do you see?" and it describes what’s in front of its camera; say "let’s play" and it opens a touch-screen game. Everything runs on a Raspberry Pi 5, entirely on-device.',
 };
@@ -50,15 +50,38 @@ export const bmoStats = [
   },
 ];
 
-// ── Pipeline diagram (mic → wake → STT → LLM → TTS → speaker + face) ───
-export const bmoPipeline = [
-  { label: "Mic", sub: "you speak" },
-  { label: "Wake word", sub: "openWakeWord" },
-  { label: "Speech-to-text", sub: "faster-whisper" },
-  { label: "Language model", sub: "Ollama" },
-  { label: "Text-to-speech", sub: "Piper" },
-  { label: "Speaker + Face", sub: "voice + emotion" },
-];
+export const bmoFlow = {
+  listen: [
+    {
+      label: "Wake word",
+      via: "openWakeWord",
+      sub: "always on, waiting for “Hey BMO”",
+    },
+    { label: "Mic", sub: "records what you say" },
+    { label: "Speech-to-text", via: "faster-whisper", sub: "words as text" },
+  ],
+  chat: [
+    {
+      label: "Language model",
+      via: "Ollama · llama3.2:1b",
+      sub: "replies as BMO",
+    },
+    { label: "Text-to-speech", via: "Piper", sub: "BMO’s custom voice" },
+    { label: "Speaker + Face", via: "pygame", sub: "voice + emotion" },
+  ],
+  // The sub line is the phrase that triggers the branch.
+  vision: {
+    label: "Camera + vision",
+    via: "moondream",
+    sub: "“what do you see?”",
+  },
+  // Non-breaking hyphen keeps "Jake‑doku" on one line.
+  game: { label: "Games", via: "Finn Runner · Jake‑doku", sub: "“let’s play”" },
+  gameNote: "Listening pauses while you play.",
+  // Labels on the line that loops back to the mic.
+  loopLabel: "Back to listening",
+  gameExit: "when you exit",
+};
 
 export const bmoPhases = [
   {

@@ -5,13 +5,15 @@ import { Link } from "react-router-dom";
 import { dailyPrintCover } from "../constants/dailyprint";
 import {
   ProjectHero,
-  Pipeline,
+  FlowBox,
+  VArrow,
+  HArrow,
   StackTable,
   NextIdeas,
 } from "../components/CaseStudy";
 import {
   bmoHero,
-  bmoPipeline,
+  bmoFlow,
   bmoPhases,
   bmoStack,
   bmoReels,
@@ -498,6 +500,165 @@ function ReelsCarousel() {
   );
 }
 
+// ── "How it works" diagram ──────────────────────────────────────────────
+// Desktop: a 6-column grid. The top row is the main voice loop; below it,
+// speech-to-text branches to vision (which rejoins at text-to-speech) and to
+// the games, and a return line runs under everything from Speaker + Face
+// (and from the games) back up into the mic. Phones: one column, with a
+// bracket on the left closing the loop.
+function VoiceFlow() {
+  const f = bmoFlow;
+  const main = [...f.listen, ...f.chat];
+  // An arrow from the branch line (centre of column 3) into column 4.
+  const branchArrow = (
+    <span className="absolute left-1/2 right-[-2rem] top-1/2 -translate-y-1/2 flex items-center">
+      <span className="h-0.5 flex-1 bg-current" />
+      <svg width="8" height="10" viewBox="0 0 8 10" className="fill-current">
+        <path d="M0 0l8 5-8 5z" />
+      </svg>
+    </span>
+  );
+  const line = "absolute left-1/2 -translate-x-1/2 w-0.5 bg-current";
+  const label =
+    "bg-gray-50 px-2 text-[12px] font-semibold uppercase tracking-[0.15em] text-secondary";
+
+  return (
+    <>
+      {/* Desktop */}
+      <div className="hidden lg:block text-bmo">
+        <div className="grid grid-cols-6 gap-x-8">
+          {main.map((box, i) => (
+            <div key={box.label} className="relative">
+              <FlowBox {...box} />
+              {i < main.length - 1 && (
+                <HArrow className="absolute left-full top-1/2 -translate-y-1/2" />
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="relative grid grid-cols-6 gap-x-8">
+          {/* The loop: down from Speaker + Face, along the bottom, up into the
+              mic (the wake word only starts a conversation). The legs sit at
+              the centre of column 2 and column 6. */}
+          <span
+            aria-hidden="true"
+            className={`absolute top-0 bottom-0 left-[calc((100%-10rem)/4+2rem)] right-[calc((100%-10rem)/12)] border-x-2 border-b-2 border-current rounded-b-2xl pointer-events-none`}
+          />
+          <svg
+            aria-hidden="true"
+            width="10"
+            height="8"
+            viewBox="0 0 10 8"
+            className={`absolute top-0 left-[calc((100%-10rem)/4+2rem+1px)] -translate-x-1/2 fill-current`}
+          >
+            <path d="M0 8h10L5 0z" />
+          </svg>
+          <span className="absolute bottom-0 left-0 right-0 translate-y-1/2 flex justify-center">
+            <span className={label}>{f.loopLabel}</span>
+          </span>
+
+          {/* Gap row: branch line leaves speech-to-text; vision rises into TTS. */}
+          <div className="col-start-3 relative h-10">
+            <span className={`${line} inset-y-0`} />
+          </div>
+          <VArrow dir="up" className="col-start-5 h-10" />
+
+          {/* Vision row */}
+          <div className="col-start-3 relative">
+            <span className={`${line} inset-y-0`} />
+            {branchArrow}
+          </div>
+          <FlowBox {...f.vision} />
+          <div className="relative">
+            {/* From the vision box across, then up into text-to-speech. */}
+            <span className="absolute left-[-2rem] right-[calc(50%-1px)] top-0 bottom-1/2 border-b-2 border-r-2 border-current rounded-br-md" />
+          </div>
+
+          {/* Gap row */}
+          <div className="col-start-3 relative h-6">
+            <span className={`${line} inset-y-0`} />
+          </div>
+
+          {/* Games row */}
+          <div className="col-start-3 relative">
+            <span className={`${line} top-0 bottom-1/2`} />
+            {branchArrow}
+          </div>
+          <FlowBox {...f.game} />
+          <p className="self-center text-secondary text-[14px] italic leading-[22px]">
+            {f.gameNote}
+          </p>
+
+          {/* Games drop into the return line when you exit. */}
+          <div className="col-start-4 relative h-12">
+            <span className={`${line} inset-y-0`} />
+            <span className="absolute left-1/2 top-1/2 -translate-y-1/2 pl-2 text-[12px] italic text-secondary whitespace-nowrap">
+              {f.gameExit}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Phones and tablets */}
+      <div className="lg:hidden max-w-sm mx-auto text-bmo">
+        <div className="pl-7">
+          <FlowBox {...f.listen[0]} />
+          <VArrow className="h-6" />
+        </div>
+        <div className="relative pl-7">
+          {/* The loop: from Speaker + Face back up into the mic. */}
+          <span
+            aria-hidden="true"
+            className="absolute left-0 w-4 top-8 bottom-10 border-l-2 border-y-2 border-current rounded-l-xl"
+          />
+          <svg
+            aria-hidden="true"
+            width="8"
+            height="10"
+            viewBox="0 0 8 10"
+            className="absolute left-[18px] top-8 -translate-y-1/2 fill-current"
+          >
+            <path d="M0 0l8 5-8 5z" />
+          </svg>
+          <span className="absolute left-0 top-1/2 -translate-x-[calc(50%-1px)] -translate-y-1/2 -rotate-90 origin-center whitespace-nowrap">
+            <span className={label}>{f.loopLabel}</span>
+          </span>
+
+          {f.listen.slice(1).map((box, i) => (
+            <div key={box.label}>
+              {i > 0 && <VArrow className="h-6" />}
+              <FlowBox {...box} />
+            </div>
+          ))}
+          <VArrow className="h-6" />
+          <div className="grid grid-cols-2 gap-3">
+            <FlowBox {...f.chat[0]} />
+            <FlowBox {...f.vision} />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <VArrow className="h-6" />
+            <VArrow className="h-6" />
+          </div>
+          {f.chat.slice(1).map((box, i) => (
+            <div key={box.label}>
+              {i > 0 && <VArrow className="h-6" />}
+              <FlowBox {...box} />
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 mb-3 text-center text-[13px] text-secondary">
+          Or, from speech-to-text:
+        </p>
+        <FlowBox {...f.game} />
+        <p className="mt-3 text-center text-secondary text-[14px] italic leading-[22px]">
+          {f.gameNote} BMO goes back to listening {f.gameExit}.
+        </p>
+      </div>
+    </>
+  );
+}
+
 function BMO() {
   return (
     <>
@@ -525,18 +686,11 @@ function BMO() {
               word to speaking back and reacting on screen.
             </p>
           </div>
-          <Pipeline steps={bmoPipeline} arrowClassName="text-bmo" />
+          <VoiceFlow />
           <p className="text-sm md:text-[15px] text-secondary text-center max-w-2xl mx-auto leading-[24px]">
-            <span className="font-semibold text-bmo-deep">Vision branch:</span>{" "}
-            when a command sounds like “what do you see?”, BMO takes a different
-            path — it shows a live camera preview, snaps a frame, and asks a
-            local vision model to describe what’s in front of it.
-          </p>
-          <p className="text-sm md:text-[15px] text-secondary text-center max-w-2xl mx-auto leading-[24px]">
-            <span className="font-semibold text-bmo-deep">Games branch:</span>{" "}
-            say “let’s play” and BMO launches a touch-screen game — an endless
-            runner or an on-device logic puzzle — pausing the voice loop until
-            you exit.
+            <span className="font-semibold text-bmo-deep">One trigger:</span>{" "}
+            after speech-to-text, a simple keyword check picks the path. The
+            camera only turns on when you ask BMO to look.
           </p>
         </div>
       </section>

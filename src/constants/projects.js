@@ -26,7 +26,7 @@ const allWorks = [
   {
     name: "Daily Print",
     description:
-      "Personal newspaper generator that curates daily editions tailored to interests, location, and reading history.",
+      "Personal newspaper generator that curates daily editions tailored to user's interests, location, and reading history.",
 
     image: dailyPrintCover,
     link: "/dailyprint",
@@ -74,7 +74,7 @@ const allWorks = [
   {
     name: "Navigating the Tech Job Market in 2025",
     description:
-      "A two-part series co-written with my mentor Frances Mann-Craik: her five-decade career alongside my view as a new graduate.",
+      "Two-part series co-written with my mentor Frances, providing practical advice to navigate a tight tech market.",
 
     image: jobhunt,
     link: "/jobhunt",

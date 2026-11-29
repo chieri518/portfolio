@@ -10,7 +10,6 @@ export { default as dailyPrintCover } from "../assets/dailyprint/cover.jpg";
 
 export const dailyPrintHero = {
   eyebrow: "Personal Build · AI Agent · Web App",
-  role: "Product, design and engineering",
   blurb:
     "Daily Print is a personal newspaper, not a news feed. You design your paper — its name, sections, page layouts, typeface, tone and location — and an AI editor fills it each morning: it researches the news on the web, decides what makes the front page, writes every story to fit its spot, and adds the weather, puzzles, a word of the day and a comic strip drawn for you. The finished edition is a print-ready PDF, and a small printer box at home prints it before you wake up.",
   why: "News apps never end. A newspaper does: it has a fixed number of pages, a layout, and an editor who decides what matters and what gets cut. I wanted that experience back, made just for one reader, and on real paper.",
@@ -74,14 +73,59 @@ export const dailyPrintSamples = [
 export const dailyPrintDemo = { src: demoVideo, poster: demoPoster };
 
 // ── Pipeline diagram (settings → research → write → draw → PDF → print) ───
-export const dailyPrintPipeline = [
-  { label: "Your paper", sub: "Customize page" },
-  { label: "Research", sub: "Claude + web search" },
-  { label: "Write", sub: "stories + extras" },
-  { label: "Draw", sub: "illustration + comic" },
-  { label: "Lay out", sub: "print-ready PDF" },
-  { label: "Print", sub: "printer box at home" },
-];
+// "How it works" diagram, following the Demo Day poster: two inputs feed the
+// edition workflow; after printing, the archive serves the printer box and
+// the Paper page, and what you've read feeds back into tomorrow's Write step.
+export const dailyPrintFlow = {
+  inputs: [
+    {
+      label: "Your paper",
+      via: "from Customize",
+      sub: "sections, tone, sources",
+    },
+    {
+      label: "The day",
+      via: "Open-Meteo · Google Calendar",
+      sub: "weather and birthdays",
+    },
+  ],
+  steps: [
+    {
+      label: "1. Research",
+      via: "Claude Sonnet",
+      sub: "every section at once",
+    },
+    { label: "2. Write", via: "Claude Opus", sub: "only what’s new to you" },
+    {
+      label: "3. Draw",
+      via: "OpenAI or Google",
+      sub: "illustration and comic",
+    },
+    { label: "4. Fit", via: "Chromium", sub: "rewrites what doesn’t fit" },
+    { label: "5. Print", via: "PDF", sub: "same pages on screen" },
+  ],
+  archive: {
+    label: "The archive",
+    via: "Supabase",
+    sub: "sign-in, editions and PDFs",
+  },
+  printerBox: {
+    label: "The printer box",
+    via: "a Mac or Raspberry Pi",
+    sub: "prints at your time",
+  },
+  paperPage: {
+    label: "The Paper page",
+    via: "read on the web",
+    sub: "tap + to follow a story",
+  },
+  history: {
+    label: "What you’ve read",
+    via: "the last 14 days",
+    sub: "and stories you follow",
+  },
+  note: "Each edition is a durable workflow on Vercel: every step is saved, so a restart carries on where it left off. 3–4 minutes, under 50¢.",
+};
 
 export const dailyPrintDecisions = [
   {
