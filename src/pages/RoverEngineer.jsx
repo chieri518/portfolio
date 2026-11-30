@@ -4,6 +4,12 @@ import { SectionWrapper } from "../hoc";
 import {
   ProjectHero,
   WhyStatement,
+  LinkButtons,
+  DemoVideo,
+  SectionIntro,
+  ArrowHead,
+  VArrow,
+  HArrow,
   NextIdeas,
 } from "../components/CaseStudy";
 import {
@@ -24,28 +30,6 @@ import {
   roverStack,
   roverFutureIdeas,
 } from "../constants/rover";
-
-function LinkButtons() {
-  return (
-    <div className="flex flex-wrap gap-3">
-      {roverLinks.map((link) => (
-        <a
-          key={link.href}
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`inline-block text-sm md:text-base px-6 py-2 rounded-full transition-colors ${
-            link.primary
-              ? "bg-primary text-white hover:bg-secondary"
-              : "bg-white text-primary border border-primary hover:bg-tertiary"
-          }`}
-        >
-          {link.label} →
-        </a>
-      ))}
-    </div>
-  );
-}
 
 // The result at the local event, under the buttons in the header: a short
 // note on what Space Apps is, then the placing, highlighted in the text.
@@ -97,28 +81,6 @@ function LoopLabel() {
   );
 }
 
-// An arrowhead; `dir` is where it points.
-function Head({ dir, className }) {
-  const d = {
-    right: "M0 0l8 5-8 5z",
-    down: "M0 0h10L5 8z",
-    up: "M0 8h10L5 0z",
-    left: "M8 0L0 5l8 5z",
-  }[dir];
-  const across = dir === "up" || dir === "down";
-  return (
-    <svg
-      aria-hidden="true"
-      width={across ? 10 : 8}
-      height={across ? 8 : 10}
-      viewBox={across ? "0 0 10 8" : "0 0 8 10"}
-      className={`fill-current ${className}`}
-    >
-      <path d={d} />
-    </svg>
-  );
-}
-
 function MissionLoop() {
   // Centre of the first and last box in the row: four equal boxes with three
   // 2rem arrows between them.
@@ -131,10 +93,7 @@ function MissionLoop() {
           {roverPipeline.map((step, i) => (
             <div key={step.label} className="flex flex-col items-center">
               {i > 0 && (
-                <span aria-hidden="true" className="flex flex-col items-center h-8">
-                  <span className="w-0.5 flex-1 bg-current" />
-                  <Head dir="down" />
-                </span>
+                <VArrow className="h-8" />
               )}
               <LoopStep step={step} />
             </div>
@@ -143,7 +102,7 @@ function MissionLoop() {
             aria-hidden="true"
             className="absolute left-full top-10 bottom-10 w-8 border-2 border-l-0 border-current rounded-r-xl"
           />
-          <Head dir="left" className="absolute left-full top-10 -mt-[5px]" />
+          <ArrowHead dir="left" className="absolute left-full top-10 -mt-[5px]" />
         </div>
         <LoopLabel />
       </div>
@@ -154,10 +113,7 @@ function MissionLoop() {
           {roverPipeline.map((step, i) => (
             <div key={step.label} className="contents">
               {i > 0 && (
-                <span aria-hidden="true" className="flex shrink-0 items-center w-8">
-                  <span className="h-0.5 flex-1 bg-current" />
-                  <Head dir="right" />
-                </span>
+                <HArrow className="shrink-0" />
               )}
               <LoopStep step={step} />
             </div>
@@ -171,41 +127,13 @@ function MissionLoop() {
             aria-hidden="true"
             className="absolute inset-0 border-2 border-t-0 border-current rounded-b-xl"
           />
-          <Head dir="up" className="absolute top-0 -left-1" />
+          <ArrowHead dir="up" className="absolute top-0 -left-1" />
           <div className="absolute left-1/2 bottom-0 -translate-x-1/2 translate-y-1/2">
             <LoopLabel />
           </div>
         </div>
       </div>
     </div>
-  );
-}
-
-function DemoVideo() {
-  return (
-    <figure className="max-w-4xl mx-auto space-y-3">
-      <div className="overflow-hidden rounded-2xl bg-gray-900 shadow-md">
-        <video
-          src={roverDemo.src}
-          poster={roverDemo.poster}
-          title={roverDemo.title}
-          controls
-          playsInline
-          preload="metadata"
-          className="w-full h-auto"
-        />
-      </div>
-      <figcaption className="text-xs md:text-sm text-secondary text-center">
-        <a
-          href={roverDemo.youtube}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-primary underline underline-offset-2"
-        >
-          Watch it on YouTube
-        </a>
-      </figcaption>
-    </figure>
   );
 }
 
@@ -405,26 +333,23 @@ function RoverEngineer() {
           <>
             <WhyStatement text={roverWhy} />
             <div className="mt-12">
-              <DemoVideo />
+              <DemoVideo demo={roverDemo} />
             </div>
           </>
         }
       >
-        <LinkButtons />
+        <LinkButtons links={roverLinks} />
         <AwardBadge />
       </ProjectHero>
 
       <section className={`bg-gray-50 ${styles.sectionY}`}>
         <div className={`${styles.container} space-y-8`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>How a mission plays</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              Every mission runs from the design desk to a debrief, then back
-              to the desk. A failed mission is redesigned and tried again. To
-              move on to the next world, it has to earn back what the rover and
-              its launch cost.
-            </p>
-          </div>
+          <SectionIntro title="How a mission plays">
+            Every mission runs from the design desk to a debrief, then back
+            to the desk. A failed mission is redesigned and tried again. To
+            move on to the next world, it has to earn back what the rover and
+            its launch cost.
+          </SectionIntro>
           <MissionLoop />
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center pt-4">
@@ -454,41 +379,32 @@ function RoverEngineer() {
 
       <section className={styles.sectionY}>
         <div className={`${styles.container} space-y-12`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>How the design evolved</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              Most of the work wasn’t adding features. It was deciding what the
-              game should be, playing it, and changing our minds. Here is how it
-              went, stage by stage, with the reason behind each change.
-            </p>
-          </div>
+          <SectionIntro title="How the design evolved">
+            Most of the work wasn’t adding features. It was deciding what the
+            game should be, playing it, and changing our minds. Here is how it
+            went, stage by stage, with the reason behind each change.
+          </SectionIntro>
           <DesignTimeline />
         </div>
       </section>
 
       <section className={`bg-gray-50 ${styles.sectionY}`}>
         <div className={`${styles.container} space-y-8`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>Three worlds, three lessons</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              The same rover design desk, three very different places to drive.
-              Each world adds one new engineering constraint.
-            </p>
-          </div>
+          <SectionIntro title="Three worlds, three lessons">
+            The same rover design desk, three very different places to drive.
+            Each world adds one new engineering constraint.
+          </SectionIntro>
           <WorldGallery />
         </div>
       </section>
 
       <section className={styles.sectionY}>
         <div className={`${styles.container} space-y-8`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>Built on real NASA data</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              The ground you drive on, the shadows you hide in and the solar
-              flares you shelter from all come from NASA missions. Money values
-              are game values, and the game says so.
-            </p>
-          </div>
+          <SectionIntro title="Built on real NASA data">
+            The ground you drive on, the shadows you hide in and the solar
+            flares you shelter from all come from NASA missions. Money values
+            are game values, and the game says so.
+          </SectionIntro>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {roverNasaData.map((d) => (
               <div
@@ -509,12 +425,9 @@ function RoverEngineer() {
 
       <section className={`bg-gray-50 ${styles.sectionY}`}>
         <div className={`${styles.container} space-y-8`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>How we split the work</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              Alvin and I designed the game together and split the work evenly.
-            </p>
-          </div>
+          <SectionIntro title="How we split the work">
+            Alvin and I designed the game together and split the work evenly.
+          </SectionIntro>
 
           <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
             <div className="md:col-span-3 bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8">

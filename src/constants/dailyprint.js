@@ -53,10 +53,9 @@ export const dailyPrintSamples = [
   },
 ];
 
-// ── Demo video: { embed: "https://www.youtube.com/embed/..." } or { src, poster }
+// ── Demo video: { src, poster }, shown by DemoVideo in CaseStudy.jsx
 export const dailyPrintDemo = { src: demoVideo, poster: demoPoster };
 
-// ── Pipeline diagram (settings → research → write → draw → PDF → print) ───
 // "How it works" diagram, following the Demo Day poster: two inputs feed the
 // edition workflow; after printing, the archive serves the printer box and
 // the Paper page, and what you've read feeds back into tomorrow's Write step.

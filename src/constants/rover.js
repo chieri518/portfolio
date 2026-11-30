@@ -60,7 +60,8 @@ export const roverDemo = {
   title: "Rover Engineer: Design a Rover for the Moon, Mars and Titan",
 };
 
-// ── One mission loop: design → ticket → land → drive → debrief → next world
+// ── One mission: design → ticket → drive → debrief, then back to the design
+// desk (roverLoop below)
 export const roverPipeline = [
   { label: "Design", sub: "parts and a payload bay" },
   { label: "Launch ticket", sub: "set by mass and size" },

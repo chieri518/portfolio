@@ -1,9 +1,8 @@
-import { Fragment } from "react";
 import { styles } from "../styles";
 import { getProject } from "../constants/projects";
 
-// Building blocks shared by the project case-study pages (BMO, Daily Print,
-// NECX, Alumni). Each page passes its own data and accent color.
+// Building blocks shared by the project pages (BMO, Daily Print, Rover
+// Engineer and the others). Each page passes its own data and accent color.
 
 // The opening band of every project page. The title, one-line summary and
 // cover photo come from the project's card in constants/projects.js, so the
@@ -59,67 +58,70 @@ export function WhyStatement({ text }) {
   );
 }
 
-// Three short "at a glance" boxes under a hero. Items are { label, text }.
-export function Tldr({ items }) {
+// The buttons under a project's summary. Links are { label, href, primary }:
+// the primary one is filled, the rest are outlined.
+export function LinkButtons({ links }) {
   return (
-    <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
-      {items.map((item) => (
-        <div
-          key={item.label}
-          className="bg-gray-50 rounded-2xl border border-gray-100 p-5"
+    <div className="flex flex-wrap gap-3">
+      {links.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`inline-block text-sm md:text-base px-6 py-2 rounded-full transition-colors ${
+            link.primary
+              ? "bg-primary text-white hover:bg-secondary"
+              : "bg-white text-primary border border-primary hover:bg-tertiary"
+          }`}
         >
-          <p className="text-xs font-bold uppercase tracking-[0.15em] text-primary mb-2">
-            {item.label}
-          </p>
-          <p className="text-secondary text-[15px] leading-[23px]">
-            {item.text}
-          </p>
-        </div>
+          {link.label} →
+        </a>
       ))}
     </div>
   );
 }
 
-// A row of steps joined by arrows. From `lg` up the steps share one row (they
-// shrink to fit, so it never wraps); below that they stack with down arrows.
-// Each arrow is drawn to touch both boxes, so the flow reads as one chain.
-function Connector({ className }) {
+// The project's demo video, full width under the "why" statement. `demo` is
+// { src, poster, title, youtube }; the YouTube link shows under the video
+// when there is one.
+export function DemoVideo({ demo }) {
   return (
-    <span aria-hidden="true" className={`flex shrink-0 ${className}`}>
-      {/* down arrow (stacked) */}
-      <span className="flex lg:hidden flex-col items-center h-8">
-        <span className="w-0.5 flex-1 bg-current" />
-        <svg width="10" height="8" viewBox="0 0 10 8" className="fill-current">
-          <path d="M0 0h10L5 8z" />
-        </svg>
-      </span>
-      {/* right arrow (one row) */}
-      <span className="hidden lg:flex items-center w-8">
-        <span className="h-0.5 flex-1 bg-current" />
-        <svg width="8" height="10" viewBox="0 0 8 10" className="fill-current">
-          <path d="M0 0l8 5-8 5z" />
-        </svg>
-      </span>
-    </span>
+    <figure className="max-w-4xl mx-auto space-y-3">
+      <div className="overflow-hidden rounded-2xl bg-gray-900 shadow-md">
+        <video
+          src={demo.src}
+          poster={demo.poster}
+          title={demo.title}
+          controls
+          playsInline
+          preload="metadata"
+          className="w-full h-auto"
+        />
+      </div>
+      {demo.youtube && (
+        <figcaption className="text-xs md:text-sm text-secondary text-center">
+          <a
+            href={demo.youtube}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary underline underline-offset-2"
+          >
+            Watch it on YouTube
+          </a>
+        </figcaption>
+      )}
+    </figure>
   );
 }
 
-export function Pipeline({ steps, arrowClassName }) {
+// The centred title and short intro at the top of each section of a
+// project page.
+export function SectionIntro({ title, children }) {
   return (
-    <div className="flex flex-col lg:flex-row items-center lg:items-stretch justify-center">
-      {steps.map((step, i) => (
-        <Fragment key={step.label}>
-          {i > 0 && <Connector className={arrowClassName} />}
-          <div className="w-56 lg:w-auto lg:flex-1 lg:min-w-0 flex flex-col justify-center text-center bg-white rounded-2xl shadow-md border border-gray-100 px-4 lg:px-3 xl:px-4 py-4">
-            <p className="font-bold text-gray-900 text-[15px] xl:text-[16px] leading-snug">
-              {step.label}
-            </p>
-            <p className="text-secondary text-[12px] xl:text-[13px] mt-1">
-              {step.sub}
-            </p>
-          </div>
-        </Fragment>
-      ))}
+    <div className="text-center max-w-2xl mx-auto">
+      <h2 className={styles.subHeadText}>{title}</h2>
+      {children && <p className={`${styles.bodyText} mt-2`}>{children}</p>}
     </div>
   );
 }
@@ -145,35 +147,47 @@ export function FlowBox({ label, via, sub }) {
 
 // Arrows for the diagrams. They take the surrounding text colour, so the
 // page sets its accent on a wrapper. "dir" is where the head points.
-export function VArrow({ dir = "down", className = "" }) {
-  const head = (
-    <svg width="10" height="8" viewBox="0 0 10 8" className="fill-current">
-      <path d={dir === "down" ? "M0 0h10L5 8z" : "M0 8h10L5 0z"} />
+const heads = {
+  down: "M0 0h10L5 8z",
+  up: "M0 8h10L5 0z",
+  right: "M0 0l8 5-8 5z",
+  left: "M8 0L0 5l8 5z",
+};
+
+export function ArrowHead({ dir, className = "" }) {
+  const vertical = dir === "up" || dir === "down";
+  return (
+    <svg
+      aria-hidden="true"
+      width={vertical ? 10 : 8}
+      height={vertical ? 8 : 10}
+      viewBox={vertical ? "0 0 10 8" : "0 0 8 10"}
+      className={`fill-current ${className}`}
+    >
+      <path d={heads[dir]} />
     </svg>
   );
+}
+
+export function VArrow({ dir = "down", className = "" }) {
   return (
     <span
       aria-hidden="true"
       className={`flex flex-col items-center ${className}`}
     >
-      {dir === "up" && head}
+      {dir === "up" && <ArrowHead dir="up" />}
       <span className="w-0.5 flex-1 bg-current" />
-      {dir === "down" && head}
+      {dir === "down" && <ArrowHead dir="down" />}
     </span>
   );
 }
 
 export function HArrow({ dir = "right", className = "" }) {
-  const head = (
-    <svg width="8" height="10" viewBox="0 0 8 10" className="fill-current">
-      <path d={dir === "right" ? "M0 0l8 5-8 5z" : "M8 0L0 5l8 5z"} />
-    </svg>
-  );
   return (
     <span aria-hidden="true" className={`flex items-center w-8 ${className}`}>
-      {dir === "left" && head}
+      {dir === "left" && <ArrowHead dir="left" />}
       <span className="h-0.5 flex-1 bg-current" />
-      {dir === "right" && head}
+      {dir === "right" && <ArrowHead dir="right" />}
     </span>
   );
 }

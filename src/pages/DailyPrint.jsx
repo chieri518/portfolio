@@ -4,6 +4,8 @@ import { SectionWrapper } from "../hoc";
 import {
   ProjectHero,
   WhyStatement,
+  DemoVideo,
+  SectionIntro,
   DecisionCards,
   FlowBox,
   VArrow,
@@ -78,45 +80,6 @@ function SampleGallery() {
           ))}
         </div>
       </div>
-    </div>
-  );
-}
-
-function DemoVideo() {
-  if (!dailyPrintDemo) {
-    return (
-      <div className="max-w-2xl mx-auto text-center bg-gray-50 border border-dashed border-gray-300 rounded-2xl px-6 py-12">
-        <p className="text-secondary text-[16px]">
-          A demo video is on the way — from designing a paper to the printer box
-          printing it.
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl bg-gray-900 shadow-md">
-      {dailyPrintDemo.embed ? (
-        <div className="relative w-full" style={{ aspectRatio: "16 / 9" }}>
-          <iframe
-            src={dailyPrintDemo.embed}
-            title="Daily Print demo"
-            className="absolute inset-0 w-full h-full"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
-        </div>
-      ) : (
-        <video
-          src={dailyPrintDemo.src}
-          poster={dailyPrintDemo.poster}
-          controls
-          playsInline
-          preload="metadata"
-          className="w-full h-auto"
-        />
-      )}
     </div>
   );
 }
@@ -254,7 +217,7 @@ function DailyPrint() {
           <>
             <WhyStatement text={dailyPrintHero.why} />
             <div className="mt-12">
-              <DemoVideo />
+              <DemoVideo demo={dailyPrintDemo} />
             </div>
           </>
         }
@@ -262,27 +225,21 @@ function DailyPrint() {
 
       <section className={`bg-gray-50 ${styles.sectionY}`}>
         <div className={`${styles.containerNarrow} space-y-8`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>Same news, five papers</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              All five editions below were made on the same day. Each reader
-              chose their own name, sections, layout, typeface, tone and
-              location — and got a paper that reads like it was made for them.
-            </p>
-          </div>
+          <SectionIntro title="Same news, five papers">
+            All five editions below were made on the same day. Each reader
+            chose their own name, sections, layout, typeface, tone and
+            location — and got a paper that reads like it was made for them.
+          </SectionIntro>
           <SampleGallery />
         </div>
       </section>
 
       <section className={`bg-gray-50 ${styles.sectionY}`}>
         <div className={`${styles.container} space-y-8`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>How it works</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              From the reader&apos;s settings to a paper on the table, and back
-              into tomorrow&apos;s edition.
-            </p>
-          </div>
+          <SectionIntro title="How it works">
+            From the reader&apos;s settings to a paper on the table, and back
+            into tomorrow&apos;s edition.
+          </SectionIntro>
           <EditionFlow />
           <p className="text-sm md:text-[15px] text-secondary text-center max-w-2xl mx-auto leading-[24px]">
             <span className="font-semibold text-primary">Every morning:</span>{" "}
@@ -294,13 +251,10 @@ function DailyPrint() {
 
       <section className={styles.sectionY}>
         <div className={`${styles.container} space-y-10`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>Decisions that shaped it</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              Most of the work was in the details that make a paper feel edited.
-              Here are the problems I ran into, and how I solved them.
-            </p>
-          </div>
+          <SectionIntro title="Decisions that shaped it">
+            Most of the work was in the details that make a paper feel edited.
+            Here are the problems I ran into, and how I solved them.
+          </SectionIntro>
 
           <DecisionCards items={dailyPrintDecisions} />
         </div>

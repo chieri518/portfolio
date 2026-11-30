@@ -21,6 +21,7 @@ import {
 import { bmoCover } from "./bmo";
 import { roverHighlight } from "./rover";
 import { dailyPrintCover } from "./dailyprint";
+import { getProject } from "./projects";
 
 const heroTexts = [
   "Hardware Tinkerer",
@@ -39,28 +40,18 @@ const heroTexts = [
   500,
 ];
 
+// Projects featured on the home page. The title and description come from
+// the project's card in constants/projects.js, so the two always match; only
+// the image can differ (the Rover highlight is a crop that fits the card).
+const highlight = (link, image) => {
+  const { name, description } = getProject(link);
+  return { name, description, image, redirect_link: link };
+};
+
 const highlights = [
-  {
-    name: "Building a robot that thinks, talks & sees",
-    description:
-      "Solo build — Raspberry Pi 5, 3D-printed case, my own soldered PCB, and fully on-device AI",
-    image: bmoCover,
-    redirect_link: "/bmo",
-  },
-  {
-    name: "A newspaper that prints itself every morning",
-    description:
-      "An AI editor in the cloud + a Raspberry Pi Zero printer box at home",
-    image: dailyPrintCover,
-    redirect_link: "/dailyprint",
-  },
-  {
-    name: "Designing rovers for the Moon, Mars & Titan",
-    description:
-      "NASA Space Apps 2026, 4th place in Mountain View — a 3D browser game built on real NASA data",
-    image: roverHighlight,
-    redirect_link: "/rover-engineer",
-  },
+  highlight("/bmo", bmoCover),
+  highlight("/dailyprint", dailyPrintCover),
+  highlight("/rover-engineer", roverHighlight),
 ];
 
 // Logo strip under the intro ("Where I've worked"), in display order.
