@@ -11,6 +11,8 @@ import {
   VArrow,
   HArrow,
   NextIdeas,
+  Screenshot,
+  DesignTimeline,
 } from "../components/CaseStudy";
 import {
   roverHero,
@@ -194,135 +196,6 @@ function WorldGallery() {
   );
 }
 
-// A screenshot that opens full size in a new tab. `label` is an optional
-// chip over the top-left corner ("Before", "After").
-function Screenshot({ src, alt, caption, label }) {
-  return (
-    <figure className="space-y-3">
-      <a
-        href={src}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="relative block overflow-hidden rounded-2xl border border-gray-200 bg-gray-900 shadow-md"
-      >
-        <img src={src} alt={alt} loading="lazy" className="w-full h-auto" />
-        {label && (
-          <span
-            className={`absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
-              label === "After"
-                ? "bg-primary text-white"
-                : "bg-white/90 text-gray-700"
-            }`}
-          >
-            {label}
-          </span>
-        )}
-      </a>
-      {caption && (
-        <figcaption className="text-xs md:text-sm text-secondary text-center">
-          {caption}
-        </figcaption>
-      )}
-    </figure>
-  );
-}
-
-// One decision inside a stage: the problem, the decision, and an optional
-// before/after pair or a single screenshot.
-function StageDecision({ number, item }) {
-  return (
-    <article className="bg-white rounded-2xl shadow-md border border-gray-100 p-6 md:p-8">
-      <div className="flex items-baseline gap-3 mb-5">
-        <span className="text-xs font-bold tracking-[0.2em] text-primary">
-          {String(number).padStart(2, "0")}
-        </span>
-        <h4 className={styles.cardTitle}>{item.title}</h4>
-      </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-10">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-gray-500 mb-1">
-            The problem
-          </p>
-          <p className={styles.bodyText}>{item.problem}</p>
-        </div>
-        <div className="lg:border-l lg:border-gray-100 lg:pl-10">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary mb-1">
-            The decision
-          </p>
-          <p className={styles.bodyText}>{item.decision}</p>
-        </div>
-      </div>
-
-      {item.compare && (
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
-          <Screenshot {...item.compare.before} label="Before" />
-          <Screenshot {...item.compare.after} label="After" />
-        </div>
-      )}
-      {item.image && (
-        <div className="mt-8 max-w-3xl mx-auto">
-          <Screenshot {...item.image} />
-        </div>
-      )}
-    </article>
-  );
-}
-
-// The stages as a vertical timeline: a numbered dot and a line on the left
-// from `md` up, each stage's decisions underneath it. Decisions are numbered
-// across the whole page.
-function DesignTimeline() {
-  let count = 0;
-  return (
-    <ol className="space-y-16">
-      {roverStages.map((stage, i) => {
-        const last = i === roverStages.length - 1;
-        return (
-          <li key={stage.title} className="relative md:pl-16">
-            {!last && (
-              <span
-                aria-hidden="true"
-                className="hidden md:block absolute left-[19px] top-12 -bottom-16 w-0.5 bg-primary/20"
-              />
-            )}
-            <span
-              aria-hidden="true"
-              className="hidden md:flex absolute left-0 top-0 w-10 h-10 rounded-full bg-primary text-white font-bold items-center justify-center"
-            >
-              {i + 1}
-            </span>
-
-            <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                {stage.when}
-              </p>
-              <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mt-1">
-                {stage.title}
-              </h3>
-              <p className={`${styles.bodyText} mt-3`}>{stage.summary}</p>
-            </div>
-
-            {stage.image && (
-              <div className="mt-8 max-w-3xl">
-                <Screenshot {...stage.image} />
-              </div>
-            )}
-
-            <div className="mt-8 space-y-6">
-              {stage.decisions.map((item) => {
-                count += 1;
-                return (
-                  <StageDecision key={item.title} number={count} item={item} />
-                );
-              })}
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 function RoverEngineer() {
   return (
     <>
@@ -384,7 +257,7 @@ function RoverEngineer() {
             game should be, playing it, and changing our minds. Here is how it
             went, stage by stage, with the reason behind each change.
           </SectionIntro>
-          <DesignTimeline />
+          <DesignTimeline stages={roverStages} />
         </div>
       </section>
 

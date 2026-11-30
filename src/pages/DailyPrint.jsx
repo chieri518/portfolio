@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import {
@@ -6,7 +5,7 @@ import {
   WhyStatement,
   DemoVideo,
   SectionIntro,
-  DecisionCards,
+  DesignTimeline,
   FlowBox,
   VArrow,
   HArrow,
@@ -14,75 +13,12 @@ import {
 } from "../components/CaseStudy";
 import {
   dailyPrintHero,
-  dailyPrintSamples,
   dailyPrintDemo,
   dailyPrintFlow,
-  dailyPrintDecisions,
+  dailyPrintStages,
   dailyPrintStack,
   dailyPrintFutureIdeas,
 } from "../constants/dailyprint";
-
-// One large front page, with a row of thumbnails to switch between editions.
-function SampleGallery() {
-  const [selected, setSelected] = useState(0);
-  const sample = dailyPrintSamples[selected];
-
-  return (
-    <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
-      <figure className="w-full max-w-xs mx-auto lg:mx-0 lg:w-[40%] space-y-3">
-        <a
-          href={sample.image}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md"
-        >
-          <img
-            src={sample.image}
-            alt={`Front page of ${sample.name}`}
-            className="w-full h-auto"
-          />
-        </a>
-        <figcaption className="text-xs md:text-sm text-secondary text-center">
-          Tap the page to open it full size.
-        </figcaption>
-      </figure>
-
-      <div className="w-full lg:flex-1 space-y-6">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            {sample.reader}
-          </p>
-          <h3 className={`${styles.cardTitle} mt-1`}>{sample.name}</h3>
-          <p className="text-secondary text-[16px] leading-[28px] mt-3">
-            {sample.caption}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-5 gap-2 md:gap-3">
-          {dailyPrintSamples.map((s, i) => (
-            <button
-              key={s.name}
-              onClick={() => setSelected(i)}
-              aria-label={`Show ${s.name}`}
-              aria-pressed={i === selected}
-              className={`overflow-hidden rounded-xl border bg-white transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                i === selected
-                  ? "border-primary ring-2 ring-primary"
-                  : "border-gray-200 opacity-70 hover:opacity-100"
-              }`}
-            >
-              <img
-                src={s.image}
-                alt=""
-                className="w-full aspect-[3/4] object-cover object-top"
-              />
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 // ── "How it works" diagram (follows the Demo Day poster) ────────────────
 // Desktop: a 5-column grid. Inputs on top, the edition workflow in a dashed
@@ -224,17 +160,6 @@ function DailyPrint() {
       />
 
       <section className={`bg-gray-50 ${styles.sectionY}`}>
-        <div className={`${styles.containerNarrow} space-y-8`}>
-          <SectionIntro title="Same news, five papers">
-            All five editions below were made on the same day. Each reader
-            chose their own name, sections, layout, typeface, tone and
-            location — and got a paper that reads like it was made for them.
-          </SectionIntro>
-          <SampleGallery />
-        </div>
-      </section>
-
-      <section className={`bg-gray-50 ${styles.sectionY}`}>
         <div className={`${styles.container} space-y-8`}>
           <SectionIntro title="How it works">
             From the reader&apos;s settings to a paper on the table, and back
@@ -250,13 +175,14 @@ function DailyPrint() {
       </section>
 
       <section className={styles.sectionY}>
-        <div className={`${styles.container} space-y-10`}>
+        <div className={`${styles.container} space-y-12`}>
           <SectionIntro title="Decisions that shaped it">
-            Most of the work was in the details that make a paper feel edited.
-            Here are the problems I ran into, and how I solved them.
+            I kept a decision log next to the code from day one. Most of the
+            work was deciding what a paper made for one reader should be, and
+            changing my mind when my own editions showed me I was wrong. Here
+            are the decisions that mattered most, in the order I made them.
           </SectionIntro>
-
-          <DecisionCards items={dailyPrintDecisions} />
+          <DesignTimeline stages={dailyPrintStages} />
         </div>
       </section>
 
