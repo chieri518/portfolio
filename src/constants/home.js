@@ -57,7 +57,7 @@ const highlights = [
   {
     name: "Designing rovers for the Moon, Mars & Titan",
     description:
-      "NASA Space Apps 2026 — a 3D browser game built on real NASA data",
+      "NASA Space Apps 2026, 4th place in Mountain View — a 3D browser game built on real NASA data",
     image: roverHighlight,
     redirect_link: "/rover-engineer",
   },
