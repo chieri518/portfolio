@@ -4,6 +4,8 @@ import { SectionWrapper } from "../hoc";
 import {
   ProjectHero,
   WhyStatement,
+  LinkButtons,
+  SectionIntro,
   FlowBox,
   VArrow,
   HArrow,
@@ -633,38 +635,27 @@ function BMO() {
         below={<WhyStatement text={bmoWhy} />}
       >
         {bmoRepoUrl && (
-          <a
-            href={bmoRepoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block bg-primary text-white text-sm md:text-base px-6 py-2 rounded-full hover:bg-secondary transition-colors"
-          >
-            View on GitHub →
-          </a>
+          <LinkButtons
+            links={[{ label: "View on GitHub", href: bmoRepoUrl, primary: true }]}
+          />
         )}
       </ProjectHero>
 
       <section className={styles.sectionY}>
         <div className={`${styles.container} space-y-8`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>The build, in motion</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              I’m documenting the whole journey as short reels. Tap any clip to
-              play it.
-            </p>
-          </div>
+          <SectionIntro title="The build, in motion">
+            I’m documenting the whole journey as short reels. Tap any clip to
+            play it.
+          </SectionIntro>
           <ReelsCarousel />
         </div>
       </section>
 
       <section className={`bg-gray-50 ${styles.sectionY}`}>
         <div className={`${styles.container} space-y-8`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>How it works</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              One local loop runs the whole interaction.
-            </p>
-          </div>
+          <SectionIntro title="How it works">
+            One local loop runs the whole interaction.
+          </SectionIntro>
           <VoiceFlow />
           <p className="text-sm md:text-[15px] text-secondary text-center max-w-2xl mx-auto leading-[24px]">
             <span className="font-semibold text-bmo-deep">One trigger:</span>{" "}

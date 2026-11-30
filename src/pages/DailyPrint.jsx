@@ -1,10 +1,11 @@
-import { useState } from "react";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import {
   ProjectHero,
   WhyStatement,
-  DecisionCards,
+  DemoVideo,
+  SectionIntro,
+  DesignTimeline,
   FlowBox,
   VArrow,
   HArrow,
@@ -12,114 +13,12 @@ import {
 } from "../components/CaseStudy";
 import {
   dailyPrintHero,
-  dailyPrintSamples,
   dailyPrintDemo,
   dailyPrintFlow,
-  dailyPrintDecisions,
+  dailyPrintStages,
   dailyPrintStack,
   dailyPrintFutureIdeas,
 } from "../constants/dailyprint";
-
-// One large front page, with a row of thumbnails to switch between editions.
-function SampleGallery() {
-  const [selected, setSelected] = useState(0);
-  const sample = dailyPrintSamples[selected];
-
-  return (
-    <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start">
-      <figure className="w-full max-w-xs mx-auto lg:mx-0 lg:w-[40%] space-y-3">
-        <a
-          href={sample.image}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md"
-        >
-          <img
-            src={sample.image}
-            alt={`Front page of ${sample.name}`}
-            className="w-full h-auto"
-          />
-        </a>
-        <figcaption className="text-xs md:text-sm text-secondary text-center">
-          Tap the page to open it full size.
-        </figcaption>
-      </figure>
-
-      <div className="w-full lg:flex-1 space-y-6">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-primary">
-            {sample.reader}
-          </p>
-          <h3 className={`${styles.cardTitle} mt-1`}>{sample.name}</h3>
-          <p className="text-secondary text-[16px] leading-[28px] mt-3">
-            {sample.caption}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-5 gap-2 md:gap-3">
-          {dailyPrintSamples.map((s, i) => (
-            <button
-              key={s.name}
-              onClick={() => setSelected(i)}
-              aria-label={`Show ${s.name}`}
-              aria-pressed={i === selected}
-              className={`overflow-hidden rounded-xl border bg-white transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                i === selected
-                  ? "border-primary ring-2 ring-primary"
-                  : "border-gray-200 opacity-70 hover:opacity-100"
-              }`}
-            >
-              <img
-                src={s.image}
-                alt=""
-                className="w-full aspect-[3/4] object-cover object-top"
-              />
-            </button>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function DemoVideo() {
-  if (!dailyPrintDemo) {
-    return (
-      <div className="max-w-2xl mx-auto text-center bg-gray-50 border border-dashed border-gray-300 rounded-2xl px-6 py-12">
-        <p className="text-secondary text-[16px]">
-          A demo video is on the way — from designing a paper to the printer box
-          printing it.
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="max-w-4xl mx-auto overflow-hidden rounded-2xl bg-gray-900 shadow-md">
-      {dailyPrintDemo.embed ? (
-        <div className="relative w-full" style={{ aspectRatio: "16 / 9" }}>
-          <iframe
-            src={dailyPrintDemo.embed}
-            title="Daily Print demo"
-            className="absolute inset-0 w-full h-full"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
-        </div>
-      ) : (
-        <video
-          src={dailyPrintDemo.src}
-          poster={dailyPrintDemo.poster}
-          controls
-          playsInline
-          preload="metadata"
-          className="w-full h-auto"
-        />
-      )}
-    </div>
-  );
-}
 
 // ── "How it works" diagram (follows the Demo Day poster) ────────────────
 // Desktop: a 5-column grid. Inputs on top, the edition workflow in a dashed
@@ -254,35 +153,18 @@ function DailyPrint() {
           <>
             <WhyStatement text={dailyPrintHero.why} />
             <div className="mt-12">
-              <DemoVideo />
+              <DemoVideo demo={dailyPrintDemo} />
             </div>
           </>
         }
       />
 
       <section className={`bg-gray-50 ${styles.sectionY}`}>
-        <div className={`${styles.containerNarrow} space-y-8`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>Same news, five papers</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              All five editions below were made on the same day. Each reader
-              chose their own name, sections, layout, typeface, tone and
-              location — and got a paper that reads like it was made for them.
-            </p>
-          </div>
-          <SampleGallery />
-        </div>
-      </section>
-
-      <section className={`bg-gray-50 ${styles.sectionY}`}>
         <div className={`${styles.container} space-y-8`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>How it works</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              From the reader&apos;s settings to a paper on the table, and back
-              into tomorrow&apos;s edition.
-            </p>
-          </div>
+          <SectionIntro title="How it works">
+            From the reader&apos;s settings to a paper on the table, and back
+            into tomorrow&apos;s edition.
+          </SectionIntro>
           <EditionFlow />
           <p className="text-sm md:text-[15px] text-secondary text-center max-w-2xl mx-auto leading-[24px]">
             <span className="font-semibold text-primary">Every morning:</span>{" "}
@@ -293,16 +175,14 @@ function DailyPrint() {
       </section>
 
       <section className={styles.sectionY}>
-        <div className={`${styles.container} space-y-10`}>
-          <div className="text-center max-w-2xl mx-auto">
-            <h2 className={styles.subHeadText}>Decisions that shaped it</h2>
-            <p className={`${styles.bodyText} mt-2`}>
-              Most of the work was in the details that make a paper feel edited.
-              Here are the problems I ran into, and how I solved them.
-            </p>
-          </div>
-
-          <DecisionCards items={dailyPrintDecisions} />
+        <div className={`${styles.container} space-y-12`}>
+          <SectionIntro title="Decisions that shaped it">
+            I kept a decision log next to the code from day one. Most of the
+            work was deciding what a paper made for one reader should be, and
+            changing my mind when my own editions showed me I was wrong. Here
+            are the decisions that mattered most, in the order I made them.
+          </SectionIntro>
+          <DesignTimeline stages={dailyPrintStages} />
         </div>
       </section>
 

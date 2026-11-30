@@ -57,8 +57,7 @@ const About = () => {
             </li>
             <li>
               I thrive on connecting dots (people, ideas, and resources) to make
-              things happen. At Google, I enjoyed being a bridge between the
-              Japan and US teams.
+              things happen.
             </li>
             <li>
               On weekends, I&apos;m busy bringing my childhood imagination to
@@ -70,13 +69,13 @@ const About = () => {
             </li>
           </ul>
           <p className="mt-6">
-            Read{" "}
-            <Link to="/story" className={linkClass}>
-              my story
-            </Link>
-            , explore{" "}
+            Explore{" "}
             <Link to="/projects" className={linkClass}>
               my projects
+            </Link>
+            , read{" "}
+            <Link to="/story" className={linkClass}>
+              my story
             </Link>
             , or{" "}
             <a href="mailto:chieriabe518@gmail.com" className={linkClass}>
