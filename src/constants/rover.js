@@ -1,7 +1,5 @@
 import designDesk from "../assets/rover/design-desk.jpg";
 import designDeskV1 from "../assets/rover/design-desk-v1.jpg";
-import introV1 from "../assets/rover/intro-v1.jpg";
-import guide from "../assets/rover/guide.jpg";
 import introFilm from "../assets/rover/intro-film.jpg";
 import debrief from "../assets/rover/debrief.jpg";
 import moonDrive from "../assets/rover/moon-drive.jpg";
@@ -187,25 +185,6 @@ export const roverStages = [
     },
     decisions: [
       {
-        title: "One text instead of two",
-        problem:
-          "A new campaign opened with three Welcome to REL cards on a blank screen, then a four-page design tutorial. Players read two texts before touching a part, and the first had nothing to look at.",
-        decision:
-          "I replaced both with an intro film and then one Rover Operations Guide that opens over the design desk, so the rover and the lab show behind it. I cut it to half its length, then to three short pages that each fit on one screen: who REL is, how missions are funded, and how to design a rover.",
-        compare: {
-          before: {
-            src: introV1,
-            alt: "The old Welcome to REL intro: a text card on an empty dark screen",
-            caption: "At submission: text cards on an empty screen",
-          },
-          after: {
-            src: guide,
-            alt: "The Rover Operations Guide open over the Moon design desk",
-            caption: "Now: one guide over the desk",
-          },
-        },
-      },
-      {
         title: "Numbers you read at a glance",
         problem:
           "The desk was a long form. Part cards were paragraphs, and the specification sheet spoke in sentences such as “The rover exceeds the Small tier's mass limit by 15 kg.” Lights and a heater had slots of their own, so they never cost the player any science.",
@@ -223,13 +202,6 @@ export const roverStages = [
             caption: "Now: a parts editor with a glanceable spec",
           },
         },
-      },
-      {
-        title: "A part never gets harder to use",
-        problem:
-          "On Mars, the X-ray spectrometer needed the robotic arm and refused to read on slopes. A player who had used it freely on the Moon would reasonably ask why it suddenly couldn't.",
-        decision:
-          "We made it a rule: a part carried over from an earlier world never gets harder to use. The X-ray works on its own everywhere, and the arm became an optional upgrade. It reaches farther and grinds the rock surface first, as Perseverance's arm does for PIXL, so readings pay 50% more.",
       },
       {
         title: "Show the outcome first",
