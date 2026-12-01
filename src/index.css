@@ -133,3 +133,16 @@ body {
 .animate-large-marquee {
   animation: large-marquee 80s linear infinite;
 }
+
+/* Home carousels (Carousel in HomeSection.jsx): slides sit 28px apart, like
+   a static row of cards, and every card is as tall as the tallest. */
+.home-carousel .slick-track {
+  display: flex;
+}
+.home-carousel .slick-slide {
+  height: auto;
+  padding: 0 14px;
+}
+.home-carousel .slick-slide > div {
+  height: 100%;
+}

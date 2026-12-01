@@ -9,10 +9,14 @@ import { staggerContainer } from "../utils/motion";
 // The home hero passes { hero: true } for a shorter top, so the first screen
 // is balanced between the navbar and the Resume button. The sections stacked
 // below it pass { stacked: true } so the gaps between them follow rule 3.
+// A stacked section can sit in a coloured box: `panel` is its background
+// and corners (like "bg-tertiary rounded-[20px]"). The section's top and
+// bottom padding then goes inside the box, so a boxed section is as tall as
+// the others and its title sits as far from the section above.
 const SectionWrapper = (
   Component,
   idName,
-  { fullBleed = false, hero = false, stacked = false } = {},
+  { fullBleed = false, hero = false, stacked = false, panel } = {},
 ) =>
   function HOC() {
     const padding = hero
@@ -20,6 +24,13 @@ const SectionWrapper = (
       : stacked
       ? styles.stackedPadding
       : styles.padding;
+    const content = panel ? (
+      <div className={`${panel} ${styles.panelPadding}`}>
+        <Component />
+      </div>
+    ) : (
+      <Component />
+    );
     return (
       <motion.section
         variants={staggerContainer()}
@@ -28,11 +39,13 @@ const SectionWrapper = (
         className={
           fullBleed
             ? "relative z-10 pb-2 sm:pb-4"
-            : `${padding} max-w-7xl mx-auto relative z-10`
+            : `${
+                panel ? styles.paddingX : padding
+              } max-w-7xl mx-auto relative z-10`
         }
       >
         {idName && <span className="hash-span" id={idName} />}
-        <Component />
+        {content}
       </motion.section>
     );
   };

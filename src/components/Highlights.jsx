@@ -3,7 +3,8 @@ import { motion } from "framer-motion";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import { highlights } from "../constants/home";
-import { fadeIn, textVariant } from "../utils/motion";
+import { fadeIn } from "../utils/motion";
+import { SectionHeader } from "./HomeSection";
 
 const ProjectCard = ({ index, name, description, image, redirect_link }) => {
   return (
@@ -13,7 +14,9 @@ const ProjectCard = ({ index, name, description, image, redirect_link }) => {
       variants={fadeIn("up", "spring", index * 0.5, 0.75)}
       className="flex sm:w-[360px] w-full"
     >
-      <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-md w-full flex flex-col transform transition-transform hover:scale-105">
+      <div
+        className={`${styles.card} w-full flex flex-col transform transition-transform hover:scale-105`}
+      >
         <a href={redirect_link} target="_blank" rel="noopener noreferrer">
           <img
             src={image}
@@ -22,8 +25,8 @@ const ProjectCard = ({ index, name, description, image, redirect_link }) => {
           />
 
           <div className="mt-5">
-            <h3 className="text-black font-bold text-[24px]">{name}</h3>
-            <p className="mt-2 text-secondary text-[14px]">{description}</p>
+            <h3 className={styles.cardHeading}>{name}</h3>
+            <p className={`mt-2 ${styles.cardText}`}>{description}</p>
           </div>
         </a>
         <div className="mt-auto pt-3">
@@ -58,12 +61,11 @@ const ProjectCard = ({ index, name, description, image, redirect_link }) => {
 const Highlights = () => {
   return (
     <>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>What I&apos;m building</p>
-        <h2 className={styles.sectionHeadText}>Highlights</h2>
-      </motion.div>
+      <SectionHeader kicker="What I’m building" title="Highlights" />
 
-      <div className="mt-10 flex flex-wrap gap-7">
+      <div
+        className={`${styles.homeContentGap} flex flex-wrap ${styles.homeCardGap}`}
+      >
         {highlights.map((highlight, index) => (
           <ProjectCard key={`project-${index}`} index={index} {...highlight} />
         ))}

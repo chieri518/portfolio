@@ -48,6 +48,22 @@ const styles = {
 
   // Vertical rhythm between sections of a long page
   sectionY: "py-8 sm:py-12",
+
+  // ── Home sections (Highlights, LinkedIn, References) ──────────────────
+  // Each is the same height on a desktop screen (about 700px): a
+  // SectionHeader, a gap of `homeContentGap`, then one row of cards. A
+  // carousel row also has dots and a button under it, so its cards are
+  // shorter: `carouselCardHeight`.
+  homeContentGap: "mt-10",
+  homeCardGap: "gap-7",
+  carouselCardHeight: "sm:min-h-[356px]",
+  // Inside a boxed section (SectionWrapper's `panel`): the section's own
+  // top and bottom padding, and the site's side edge, so the carousel's
+  // arrows fit inside the box.
+  panelPadding: "py-8 sm:py-12 px-6 sm:px-16",
+  card: "bg-white p-5 rounded-2xl border border-gray-100 shadow-md",
+  cardHeading: "text-black font-bold text-[24px]",
+  cardText: "text-secondary text-[14px]",
 };
 
 export { styles };
