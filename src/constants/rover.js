@@ -8,6 +8,7 @@ import titanDrive from "../assets/rover/titan-drive.jpg";
 import dashboard from "../assets/rover/dashboard.jpg";
 import demoVideo from "../assets/rover/demo.mp4";
 import demoPoster from "../assets/rover/demo-poster.jpg";
+import certificate from "../assets/rover/certificate.jpg";
 
 // The title screen, with NASA's Blue Marble Earth on the horizon
 export { default as roverCover } from "../assets/rover/cover.jpg";
@@ -28,6 +29,12 @@ export const roverAward = {
   place: "4th place",
   result:
     "at the Mountain View regional, out of 29 teams, with 100+ participants and 50+ judges. (One place short of the Global Nominees...)",
+  // A small preview at the bottom of the box; tapping it opens it full size.
+  certificate: {
+    src: certificate,
+    alt: "My NASA Space Apps Challenge 2026 certificate, Galactic Problem Solver, dated November 14–15, 2026",
+    caption: "My Space Apps 2026 certificate",
+  },
 };
 
 // Why we built it, shown in a box under the header (photo and buttons).

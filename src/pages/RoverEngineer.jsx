@@ -34,7 +34,8 @@ import {
 } from "../constants/rover";
 
 // The result at the local event, under the buttons in the header: a short
-// note on what Space Apps is, then the placing, highlighted in the text.
+// note on what Space Apps is, the placing (highlighted in the text), and a
+// preview of my certificate.
 function AwardBadge() {
   return (
     <div className="rounded-2xl bg-tertiary border border-primary/20 px-5 py-4 max-w-xl">
@@ -49,6 +50,25 @@ function AwardBadge() {
         <strong className="font-bold text-primary">{roverAward.place}</strong>{" "}
         {roverAward.result}
       </p>
+      <a
+        href={roverAward.certificate.src}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group mt-4 flex items-center gap-4 border-t border-primary/20 pt-4"
+      >
+        <img
+          src={roverAward.certificate.src}
+          alt={roverAward.certificate.alt}
+          loading="lazy"
+          className="w-28 shrink-0 rounded-md shadow-sm transition-transform group-hover:scale-105"
+        />
+        <span className="text-[14px] text-secondary leading-snug">
+          <span className="block font-semibold text-gray-900">
+            {roverAward.certificate.caption}
+          </span>
+          <span className="text-primary">Tap to open it full size →</span>
+        </span>
+      </a>
     </div>
   );
 }
