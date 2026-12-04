@@ -5,7 +5,8 @@ import {
   WhyStatement,
   DemoVideo,
   SectionIntro,
-  DesignTimeline,
+  DecisionGroups,
+  Screenshot,
   FlowBox,
   VArrow,
   HArrow,
@@ -15,7 +16,8 @@ import {
   dailyPrintHero,
   dailyPrintDemo,
   dailyPrintFlow,
-  dailyPrintStages,
+  dailyPrintDecisionGroups,
+  dailyPrintDemoDay,
   dailyPrintStack,
   dailyPrintFutureIdeas,
 } from "../constants/dailyprint";
@@ -143,6 +145,40 @@ function EditionFlow() {
   );
 }
 
+// Demo Day: the booth photo beside who I pitched to and how I got ready.
+function DemoDay() {
+  const d = dailyPrintDemoDay;
+  return (
+    <div className="flex flex-col lg:flex-row gap-10 items-start">
+      <div className="w-full max-w-md mx-auto lg:mx-0 lg:w-[42%] lg:max-w-none">
+        <Screenshot {...d.image} />
+      </div>
+      <div className="w-full lg:flex-1 space-y-8">
+        <div>
+          <h3 className={styles.cardTitle}>The pitch</h3>
+          <p className={`${styles.bodyText} mt-2`}>{d.pitch}</p>
+        </div>
+        <div>
+          <h3 className={styles.cardTitle}>How I got ready</h3>
+          <ul className="mt-4 space-y-4">
+            {d.prep.map((item) => (
+              <li
+                key={item.title}
+                className="bg-white rounded-2xl shadow-md border border-gray-100 p-5"
+              >
+                <p className="font-semibold text-gray-900">{item.title}</p>
+                <p className="text-secondary text-[15px] leading-[24px] mt-1">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function DailyPrint() {
   return (
     <>
@@ -177,12 +213,20 @@ function DailyPrint() {
       <section className={styles.sectionY}>
         <div className={`${styles.container} space-y-12`}>
           <SectionIntro title="Decisions that shaped it">
-            I kept a decision log next to the code from day one. Most of the
-            work was deciding what a paper made for one reader should be, and
-            changing my mind when my own editions showed me I was wrong. Here
-            are the decisions that mattered most, in the order I made them.
+            Most of the work was deciding what a paper made for one reader
+            should be, and changing my mind when my own editions showed me I was
+            wrong. Here are the decisions that mattered most: what the reader
+            sees, how I keep the AI in check, and how it runs and what it
+            costs.
           </SectionIntro>
-          <DesignTimeline stages={dailyPrintStages} />
+          <DecisionGroups groups={dailyPrintDecisionGroups} />
+        </div>
+      </section>
+
+      <section className={`bg-gray-50 ${styles.sectionY}`}>
+        <div className={`${styles.container} space-y-10`}>
+          <SectionIntro title="Demo Day">{dailyPrintDemoDay.intro}</SectionIntro>
+          <DemoDay />
         </div>
       </section>
 

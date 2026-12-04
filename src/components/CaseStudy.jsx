@@ -266,7 +266,32 @@ function StageDecision({ number, item }) {
   );
 }
 
-// "How my decisions evolved" (Daily Print, Rover Engineer): the stages as a
+// Decisions in groups (Daily Print): a heading over each group's blocks.
+// Groups are { title, decisions }; decisions are numbered across all groups.
+export function DecisionGroups({ groups }) {
+  let count = 0;
+  return (
+    <div className="space-y-14">
+      {groups.map((group) => (
+        <div key={group.title}>
+          <h3 className="text-2xl md:text-3xl font-bold text-gray-900">
+            {group.title}
+          </h3>
+          <div className="mt-6 space-y-6">
+            {group.decisions.map((item) => {
+              count += 1;
+              return (
+                <StageDecision key={item.title} number={count} item={item} />
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// "How my decisions evolved" (Rover Engineer): the stages as a
 // vertical timeline: a numbered dot and a line on the left
 // from `md` up, each stage's decisions underneath it. Decisions are numbered
 // across the whole page.
