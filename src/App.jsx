@@ -16,6 +16,7 @@ import {
   DailyPrint,
   RoverEngineer,
 } from "./pages";
+import { showExperience } from "./constants";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
@@ -37,7 +38,9 @@ const App = () => {
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/experience" element={<Experience />} />
+          {showExperience && (
+            <Route path="/experience" element={<Experience />} />
+          )}
           <Route path="/projects" element={<Projects />} />
           <Route path="/uif" element={<UIF />} />
           <Route path="/chetz" element={<Chetz />} />

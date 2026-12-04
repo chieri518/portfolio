@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 
 import { styles } from "../styles";
 import { heroTexts, companyLogos } from "../constants/home";
+import { showExperience, showResume } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
 import { SectionWrapper } from "../hoc";
 import { profile, resume } from "../assets";
@@ -108,67 +109,72 @@ const About = () => {
           </motion.div>
         </Tilt>
       </div>
-      <motion.div
-        variants={fadeIn("", "", 0.2, 1)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.25 }}
-        className="mt-8 mb-6"
-      >
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary">
-          Where I&apos;ve worked
-        </p>
-        <Link
-          to="/experience"
-          aria-label="Where I've worked: see my experience"
-          className="group mt-4 flex flex-wrap items-center gap-x-8 gap-y-5"
+      {/* Shown with the Experience page (showExperience in constants). */}
+      {showExperience && (
+        <motion.div
+          variants={fadeIn("", "", 0.2, 1)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.25 }}
+          className="mt-8 mb-6"
         >
-          {companyLogos.map((company) => (
-            <img
-              key={company.name}
-              src={company.logo}
-              alt={company.name}
-              title={company.name}
-              loading="lazy"
-              style={
-                company.scale
-                  ? {
-                      transform: `scale(${company.scale})`,
-                      // A transform doesn't take up space; pad it to match.
-                      marginInline: (company.scale - 1) * 20,
-                    }
-                  : undefined
-              }
-              className={`${
-                company.height || "h-10"
-              } w-auto max-w-[110px] object-contain grayscale opacity-60 transition duration-300 hover:grayscale-0 hover:opacity-100`}
-            />
-          ))}
-        </Link>
-      </motion.div>
-      <motion.div
-        variants={fadeIn("", "", 0.1, 1)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.25 }}
-        className="mt-4 dark:text-ctnSecondaryDark text-black text-[17px] w-full leading-[30px] flex flex-col justify-between gap-6"
-      >
-        <a href={resume} target="_blank" rel="noreferrer" className="w-fit">
-          <div className="btn w-fit bg-tertiary text-primary px-7 py-2 rounded-md overflow-hidden relative cursor-pointer">
-            <div className="original bg-primary text-white px-7 py-2">
-              Resume
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary">
+            Where I&apos;ve worked
+          </p>
+          <Link
+            to="/experience"
+            aria-label="Where I've worked: see my experience"
+            className="group mt-4 flex flex-wrap items-center gap-x-8 gap-y-5"
+          >
+            {companyLogos.map((company) => (
+              <img
+                key={company.name}
+                src={company.logo}
+                alt={company.name}
+                title={company.name}
+                loading="lazy"
+                style={
+                  company.scale
+                    ? {
+                        transform: `scale(${company.scale})`,
+                        // A transform doesn't take up space; pad it to match.
+                        marginInline: (company.scale - 1) * 20,
+                      }
+                    : undefined
+                }
+                className={`${
+                  company.height || "h-10"
+                } w-auto max-w-[110px] object-contain grayscale opacity-60 transition duration-300 hover:grayscale-0 hover:opacity-100`}
+              />
+            ))}
+          </Link>
+        </motion.div>
+      )}
+      {showResume && (
+        <motion.div
+          variants={fadeIn("", "", 0.1, 1)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.25 }}
+          className="mt-4 dark:text-ctnSecondaryDark text-black text-[17px] w-full leading-[30px] flex flex-col justify-between gap-6"
+        >
+          <a href={resume} target="_blank" rel="noreferrer" className="w-fit">
+            <div className="btn w-fit bg-tertiary text-primary px-7 py-2 rounded-md overflow-hidden relative cursor-pointer">
+              <div className="original bg-primary text-white px-7 py-2">
+                Resume
+              </div>
+              <div className="letters">
+                <span>R</span>
+                <span>e</span>
+                <span>s</span>
+                <span>u</span>
+                <span>m</span>
+                <span>e</span>
+              </div>
             </div>
-            <div className="letters">
-              <span>R</span>
-              <span>e</span>
-              <span>s</span>
-              <span>u</span>
-              <span>m</span>
-              <span>e</span>
-            </div>
-          </div>
-        </a>
-      </motion.div>
+          </a>
+        </motion.div>
+      )}
     </>
   );
 };
