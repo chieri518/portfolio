@@ -51,10 +51,6 @@ export const roverLinks = [
     label: "View on GitHub",
     href: "https://github.com/chieri518/rover-engineer",
   },
-  {
-    label: "Space Apps project page",
-    href: "https://www.spaceappschallenge.org/2026/find-a-team/chococherry/?tab=project",
-  },
 ];
 
 // ── Demo video: our own file, with the YouTube upload linked underneath
