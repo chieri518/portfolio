@@ -15,6 +15,7 @@ import {
   Alumni,
   DailyPrint,
   RoverEngineer,
+  Gachamon,
 } from "./pages";
 import { showExperience } from "./constants";
 import { Analytics } from "@vercel/analytics/react";
@@ -52,6 +53,7 @@ const App = () => {
           <Route path="/alumni" element={<Alumni />} />
           <Route path="/dailyprint" element={<DailyPrint />} />
           <Route path="/rover-engineer" element={<RoverEngineer />} />
+          <Route path="/gachamon" element={<Gachamon />} />
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>

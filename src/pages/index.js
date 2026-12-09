@@ -11,6 +11,7 @@ import CAD from "./CAD";
 import Alumni from "./Alumni";
 import DailyPrint from "./DailyPrint";
 import RoverEngineer from "./RoverEngineer";
+import Gachamon from "./Gachamon";
 import NotFound from "./NotFound";
 
 export {
@@ -27,5 +28,6 @@ export {
   Alumni,
   DailyPrint,
   RoverEngineer,
+  Gachamon,
   NotFound,
 };

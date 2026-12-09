@@ -268,16 +268,19 @@ function StageDecision({ number, item }) {
 
 // Decisions in groups (Daily Print): a heading over each group's blocks.
 // Groups are { title, decisions }; decisions are numbered across all groups.
+// A group with no title (Gachamon's single group) shows no heading.
 export function DecisionGroups({ groups }) {
   let count = 0;
   return (
     <div className="space-y-14">
-      {groups.map((group) => (
-        <div key={group.title}>
-          <h3 className="text-2xl md:text-3xl font-bold text-gray-900">
-            {group.title}
-          </h3>
-          <div className="mt-6 space-y-6">
+      {groups.map((group, i) => (
+        <div key={group.title || i}>
+          {group.title && (
+            <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">
+              {group.title}
+            </h3>
+          )}
+          <div className="space-y-6">
             {group.decisions.map((item) => {
               count += 1;
               return (
@@ -440,24 +443,30 @@ export function Learnings({ title, items, look = "build" }) {
   );
 }
 
-// The closing section: "What's next" (up to three short ideas), then the
+// The closing section: "What’s next" (up to three short ideas; none hides it), then the
 // collapsed technical stack if `stack` is given ({ rows, headings,
 // toggleClassName }). Extra content (like a footnote) goes in children.
 export function NextIdeas({ ideas, stack, children }) {
   return (
     <section className={styles.sectionY}>
       <div className={`${styles.containerNarrow} space-y-8`}>
-        <h2 className={`${styles.subHeadText} text-center`}>What’s next</h2>
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {ideas.map((idea) => (
-            <li
-              key={idea}
-              className="bg-white rounded-2xl shadow-md border border-gray-100 p-5 text-secondary text-[15px] leading-[24px]"
-            >
-              {idea}
-            </li>
-          ))}
-        </ul>
+        {ideas.length > 0 && (
+          <>
+            <h2 className={`${styles.subHeadText} text-center`}>
+              What’s next
+            </h2>
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {ideas.map((idea) => (
+                <li
+                  key={idea}
+                  className="bg-white rounded-2xl shadow-md border border-gray-100 p-5 text-secondary text-[15px] leading-[24px]"
+                >
+                  {idea}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         {stack && <StackDetails {...stack} />}
         {children}
       </div>

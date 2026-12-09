@@ -2,6 +2,7 @@ import { group1, uif1, necx_group, youtubevid, jobhunt } from "../assets";
 import { bmoCover } from "./bmo";
 import { dailyPrintCover } from "./dailyprint";
 import { roverCover } from "./rover";
+import { gachamonCover } from "./gachamon";
 import asahiCoaster from "../assets/cad/asahi.jpg";
 
 const allWorks = [
@@ -31,6 +32,15 @@ const allWorks = [
     image: dailyPrintCover,
     link: "/dailyprint",
     tags: ["Hardware", "Software"],
+  },
+  {
+    name: "Gachamon",
+    description:
+      "A Pokémon Center gachapon machine, 100% 3D printed, that drops a Poké Ball capsule with every turn of its knob.",
+
+    image: gachamonCover,
+    link: "/gachamon",
+    tags: ["Hardware"],
   },
   {
     name: "Designed & Printed · CAD + 3D printing",
